@@ -1,0 +1,56 @@
+% Figure 1 -- the design at a glance.
+% Top: the five steps for each new message, left to right.
+% Bottom: the record kept as the chat goes on; dashed arrows show which step reads what.
+\begin{tikzpicture}[
+  font=\sffamily\footnotesize,
+  stepbox/.style={rectangle, rounded corners=3pt, draw=#1!75!black, line width=0.7pt,
+                  fill=#1!10, minimum width=2.95cm, minimum height=1.7cm,
+                  text width=2.85cm, align=center, inner sep=2pt},
+  store/.style={cylinder, shape border rotate=90, aspect=0.16, draw=black!55,
+                line width=0.6pt, fill=white, minimum width=2.85cm, minimum height=1.45cm,
+                text width=2.7cm, align=center, inner sep=1pt, anchor=north},
+  io/.style={rectangle, rounded corners=8pt, draw=black!65, fill=white, line width=0.6pt,
+             minimum height=0.8cm, minimum width=1.55cm, align=center, inner sep=2pt},
+  flow/.style={-{Latex[length=2.4mm,width=1.8mm]}, line width=0.9pt, black!70},
+  reads/.style={-{Latex[length=1.9mm,width=1.5mm]}, line width=0.6pt, dashed, black!45},
+  tag/.style={font=\sffamily\scriptsize\itshape, text=black!55, anchor=south},
+  title/.style={font=\sffamily\footnotesize\bfseries, text=black!65, anchor=north west}
+]
+\hyphenpenalty=10000
+% ---------------- the five steps ----------------
+\node[stepbox=OkBlue]  (look)   at (0,0)    {\textbf{1\;First look}\\[3pt]what is asked;\\the words to search for};
+\node[stepbox=OkGreen] (search) at (3.4,0)  {\textbf{2\;Search}\\[3pt]best matches, then\\follow the links\\to the newest};
+\node[stepbox=OkBlue]  (now)    at (6.8,0)  {\textbf{3\;What is true now}\\[3pt]\mbox{WAS\,$\to$\,NOW\,$\to$\,SO}\\implied changes too};
+\node[stepbox=OkBlue]  (ans)    at (10.2,0)  {\textbf{4\;Answer}\\[3pt]whole chat in view,\\plus steps 2 and 3};
+\node[stepbox=OkBlue]  (chk)    at (13.6,0) {\textbf{5\;Final check}\\[3pt]newest version of\\every changed fact?};
+\node[io] (msg) at (-2.7,0) {new\\message};
+\node[io] (out) at (16.3,0) {answer};
+
+\foreach \a/\b in {msg/look, look/search, search/now, now/ans, ans/chk, chk/out}
+  \draw[flow] (\a) -- (\b);
+
+\node[tag] at ([yshift=2pt]look.north)   {model};
+\node[tag] at ([yshift=2pt]search.north) {code only};
+\node[tag] at ([yshift=2pt]now.north)    {model};
+\node[tag] at ([yshift=2pt]ans.north)    {model};
+\node[tag] at ([yshift=2pt]chk.north)    {model};
+
+% ---------------- the record ----------------
+\node[font=\sffamily\footnotesize\bfseries, text=black!70, align=left, anchor=north west]
+  (label) at (-3.45,-2.05) {Kept as\\the chat\\goes on};
+\node[store] (index)  at (0,-2.05)    {\textbf{Index}\\[2pt]one row per exchange};
+\node[store] (links)  at (3.4,-2.05)  {\textbf{Change links}\\[2pt]\mbox{\#365\,changes\,\#112}};
+\node[store] (files)  at (8.5,-2.05)  {\textbf{Chat files}\\[2pt]every exchange,\\word for word};
+\node[store] (forget) at (13.6,-2.05) {\textbf{Forget list}\\[2pt]kept per chat};
+
+\begin{scope}[on background layer]
+  \node[rectangle, rounded corners=5pt, fill=black!3, draw=black!20, line width=0.5pt,
+        fit=(index)(links)(files)(forget)(label), inner xsep=8pt, inner ysep=6pt] (record) {};
+\end{scope}
+
+\draw[reads] (index.north)  -- (look.south);
+\draw[reads] (links.north)  -- (search.south);
+\draw[reads] ([xshift=-6mm]files.north) -- (now.south);
+\draw[reads] ([xshift=6mm]files.north)  -- (ans.south);
+\draw[reads] (forget.north) -- (chk.south);
+\end{tikzpicture}

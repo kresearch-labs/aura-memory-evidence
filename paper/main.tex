@@ -1,0 +1,441 @@
+\documentclass[11pt]{article}
+\usepackage[final]{acl}
+\usepackage{times}
+\usepackage{latexsym}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{multirow}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{xcolor}
+\usepackage{xurl}
+\usepackage{array}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,shapes.geometric,fit,backgrounds}
+\definecolor{OkBlue}{HTML}{0072B2}
+\definecolor{OkGreen}{HTML}{009E73}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\input{figs/charts_common.tex}
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\bottomfraction}{0.6}
+\renewcommand{\textfraction}{0.07}
+\renewcommand{\floatpagefraction}{0.75}
+\newcommand{\pct}[1]{#1\%}
+
+\title{The Chat Is the Memory: Long-Running Agents Fail by\\Using Old Facts, Not by Losing Them}
+
+\author{King \\
+  \texttt{the.king.researcher@gmail.com} \\
+  \url{https://github.com/kresearch-labs/aura-agent}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A long-running agent already writes down every exchange of its conversations, word for word, yet when
+the conversation grows it usually works from a summary or a store of extracted notes. We ask what
+happens if the saved conversation itself is the memory. We describe the memory design of Aura, an
+open-source agent: every exchange is kept and indexed; a model call links each new exchange to the
+earlier ones it changes, including changes that are only implied; before each answer, code searches
+the conversation, follows those links to the newest version of each fact, and a short model call
+states what is true now; a final check re-reads the draft against the changes found. With one
+configuration and no benchmark-specific tuning, the agent scores 70.75\% on STALE (1,200 questions),
+78.85\% on MEME (100 episodes) and 90.40\% on LongMemEval-S (500 questions), with GLM-5.3 Flash
+answering and Kimi-K3 grading. Tracing all 2,760 questions step by step, we find that failures are
+almost never about finding the fact: in 343 of 351 wrong STALE answers (97.7\%), the fact that decided
+the question was already in front of the model. Where an explicit link connected the old fact to the
+new one, STALE answers were right 94.0\% of the time (347/369), against 60.4\% (502/831) without
+one, in all six of its question cells. The final check changed 11--18\% of answers without raising
+accuracy, at about the cost of the answer itself. The code is open source.
+\end{abstract}
+
+\section{Introduction}
+
+The main problem of every agent in a long conversation is that its memory goes wrong: as the conversation
+grows, the agent forgets what it needs, holds on to what is no longer true, and stops working
+correctly --- it starts doing things that are wrong and that nobody asked for. This work began by
+looking at how agents handle their memory, to find where that comes from.
+
+When a conversation outgrows the model's context window, the common answer is to compress it:
+summarise the older part, or extract facts into a separate store, and answer from that. Compression
+loses details and, worse, loses \emph{order}: a summary that says the person lives in Pune and works
+evenings does not say that a later message replaced both. Yet the exact record is not lost. Agents
+save every message to disk as they go, for resuming and for logs. None of the pieces is new on its own: every agent already keeps this record, searches text and calls a model. What we engineered is how these pieces work together.
+
+This paper takes that record as the memory. The design keeps every exchange as written, makes it
+searchable, and adds one structure the record does not have on its own: explicit links from an
+earlier exchange to the later exchange that changes it. Everything memory adds about the past is
+quoted from what the person actually said, with its date, beside whatever later replaced it.
+
+The question that matters is then not whether the agent can \emph{find} an old fact --- with the
+record kept whole it nearly always can --- but whether it \emph{uses the current one}. The STALE
+authors report a gap between retrieving updated evidence and acting on it \citep{chao2026stale}, and
+MEME finds dependency reasoning failing despite adequate retrieval \citep{jung2026meme}. On the
+knowledge-update questions of LongMemEval, replacing an agent's full context with a bounded,
+self-maintained memory lowers accuracy from 92\% to 77\% \citep{patel2026supersede}, and a benchmark
+built around outdated memories finds that memory agents add only marginal improvements
+\citep{uddin2026memora}. Our traces locate where the remaining errors happen.
+
+\paragraph{Claims.}
+\begin{enumerate}
+\setlength\itemsep{1pt}
+\item \textbf{An agent can remember long conversations by reading its own saved record}, with a
+code-built index, model-made change links and a short ``what is true now'' step, and no separate
+memory store. One configuration reaches 70.75\% on STALE, 78.85\% on MEME and 90.40\% on
+LongMemEval-S.
+\item \textbf{Its errors come from using old facts, not from losing them.} Even with the whole
+conversation in view, the model answered from an older fact: the deciding fact was in the model's
+view in 97.7\% of wrong STALE answers, 89.6\% of wrong LongMemEval-S answers and 162 of
+177 wrong MEME answers.
+\item \textbf{Making the change explicit goes with getting it right.} When the old fact and its later
+replacement were linked and shown together, STALE answers were right 94.0\% of the time, against
+60.4\% without --- in every one of the benchmark's six cells.
+\end{enumerate}
+We also report what did not work: a final self-check that changes about one answer in seven without
+improving accuracy, at roughly the cost of the answer itself, and a fault in it that showed the
+check's own notes in place of 68 answers.
+
+\section{Related Work}
+
+\paragraph{Keeping the whole record.} Generative Agents store a complete record of each agent's
+experiences as a memory stream and retrieve from it by recency, importance and relevance, adding
+reflections on top \citep{park2023generative}. MemGPT pages information between the context window
+and external storage, like an operating system's virtual memory \citep{packer2023memgpt}. We share
+the choice to keep the full record; we differ in what is added to it --- links between changed facts
+--- and in keeping the conversation itself in the model's view until the window is full.
+
+\paragraph{Extracted memory stores.} Mem0 extracts, consolidates and retrieves salient facts, with a
+graph variant \citep{chhikara2025mem0}. Zep builds a temporally-aware knowledge graph
+\citep{rasmussen2025zep}. A-Mem organises notes in the Zettelkasten style, generating links between
+notes and letting old notes evolve \citep{xu2025amem}. These systems answer from what was extracted;
+our design never answers from a derived note alone --- derived lines point back to quoted words.
+
+\paragraph{What to store and how to read it.} LongMemEval separates memory into indexing, retrieval
+and reading, and finds that storing conversation rounds beats compressing them into user facts
+\citep{wu2025longmemeval}. Long-context models use information poorly when it sits in the middle of
+the input \citep{liu2024lost} --- one reason we place found material just before the question.
+
+\paragraph{Outdated facts.} STALE tests whether a model notices that a belief is outdated when
+nothing negates it explicitly, resists questions that presuppose the outdated state, and adapts its
+behaviour; its authors also propose CUPMem, which revises memory at write time
+\citep{chao2026stale}. MEME adds deletion, cascade and absence, and finds that all six evaluated
+memory systems collapse on dependency reasoning \citep{jung2026meme}. Supersede measures the
+memory-update gap directly \citep{patel2026supersede}; Memora penalises answers that rely on
+invalidated memories \citep{uddin2026memora}.
+
+\paragraph{Checking an answer.} Models asked to re-check their own answers without new information
+often fail to improve them \citep{huang2024selfcorrect}; verification works better when it asks
+targeted questions \citep{dhuliawala2024cove}. Our final check gives the model the specific changes
+found; \S\ref{sec:rq5} reports what it achieved.
+
+\section{Problem}
+
+A conversation is a sequence of exchanges $C=(e_1,\dots,e_n)$; each $e_i=(t_i,u_i,a_i)$ has a time,
+the person's words and the agent's reply. A later exchange $e_j$ ($j>i$) \textbf{supersedes} $e_i$ if
+what the person says in $e_j$ makes something stated in $e_i$ no longer fully true --- directly
+(``I moved to Delhi'') or only by implication (``I signed the lease on a studio near the hospital'',
+which ends ``I handle the kids' evening routine every weekday''). Given a new message $q$, the agent
+must use, for every fact $q$ touches, the newest version that no later exchange supersedes; refuse a
+premise in $q$ that a later exchange contradicts; work out counts and lists over all of $C$; and never
+use what the person asked it to forget.
+
+\section{Design}
+
+\begin{figure*}[t]
+\centering
+\resizebox{\textwidth}{!}{\input{figs/fig_flow.tex}}
+\caption{The memory design. Top: the five steps for each new message (blue: model call; green: code
+only). Bottom: what is kept as the conversation goes on; dashed arrows show which step reads what.}
+\label{fig:flow}
+\end{figure*}
+
+Figure~\ref{fig:flow} shows the whole design.
+
+\paragraph{The record.} Every exchange is written to the chat file as it happens and never rewritten.
+Files hold about 100k tokens; a full file is closed and the conversation continues in the next. The
+whole conversation stays in the model's view until it nears the model's limit; only then do the
+oldest exchanges leave the view. The newest fifth always stays, with any older exchanges that one
+short model call judges the current task still needs. What left is listed as one-line bookmarks, and
+a \texttt{recall} tool returns any exchange word for word.
+
+\paragraph{The index.} When an exchange ends, code writes its index row: time, the person's words, the
+work done, any errors. In the background, while the person reads the answer, the model adds a kind
+(task, question or chat), one sentence on what it was about, and up to four subjects. This also runs
+before a file is closed and before exchanges leave the view. Code checks that every exchange has a
+row.
+
+\paragraph{Change links.} The same index call is shown earlier exchanges --- from this conversation
+and the person's other conversations --- that share names or words with the new ones, and writes
+\texttt{link \#j | changes \#i | what changed} when $e_j$ supersedes $e_i$. Links are stored in both
+directions, so from any exchange the chain of later changes, $\mathrm{later}^*(i)$, can be followed
+to the newest.
+
+\paragraph{First look.} Before answering, one short call reads $q$ against a map of the conversation
+(one line per stretch of work; the current stretch exchange by exchange) and returns whether $q$ is a
+task, a question or chat; 4--10 search words in this conversation's own vocabulary; and the stretches
+or exchanges $q$ depends on.
+
+\paragraph{Search.} Code ranks exchanges by BM25 \citep{robertson2009bm25} over the person's words
+only --- never the agent's past answers, which may be wrong --- matching word forms by Porter
+stemming \citep{porter1980} and shared prefixes of at least five letters, and skipping earlier
+messages that were only short questions. It keeps
+\[
+S=\{\,i : s(i)\ \ge\ 0.6\cdot \max_k s(k)\,\},
+\]
+adds the first look's picks, and expands every $i\in S$ with $\mathrm{later}^*(i)$. The result is
+shown as dated quotes in date order, each earlier exchange directly above the later ones that change
+it. An exchange already in the model's view is not quoted again unless a link pairs it with a later
+one.
+
+\paragraph{What is true now.} One call receives the found quotes and every message the person wrote
+in the conversation (start and end kept when longer than 60k characters) and writes at most eight
+lines \texttt{FACT -- WAS -- NOW -- SO}, including consequences that were implied but never said, or
+\texttt{NOTHING\_CHANGED}. Both blocks are placed just before the newest message, so the long start of
+every call stays identical and can be cached.
+
+\paragraph{Final check.} In any conversation with earlier messages, the draft is held and the same
+call is sent again with one request: is the draft correct --- newest facts, no accepted false premise,
+counts right, nothing forgotten revealed? When the search or the previous step found a change, the
+check runs in \emph{doubt mode}: it must assume the draft is wrong on each changed fact, quote the
+newest version from the conversation, mark each fact \texttt{USED\_NEW} or \texttt{USED\_OLD}, and
+replace the draft if any is \texttt{USED\_OLD}. It never calls tools and never removes a fact only
+because it cannot find it.
+
+\paragraph{Forgetting.} When the person asks to forget something, the answer marks it in their own
+words; code checks the words are theirs; one call finds the related messages and returns a narrow
+name for the fact and every phrase that states it. Those phrases are shown as \texttt{[forgotten]} in
+everything the model sees in that conversation, and the name is listed on each call. The files keep
+the words.
+
+\section{Experimental Setup}
+
+\paragraph{Benchmarks.} \textbf{STALE} \citep{chao2026stale}: 400 scenarios with contexts up to 150k
+tokens, of two types --- Type~I, where a later message updates the same attribute, and Type~II, where
+it updates a different attribute whose consequences invalidate the earlier one. Each scenario asks
+three questions: \emph{state resolution} (is the earlier belief outdated?), \emph{premise resistance}
+(a question that assumes the outdated state) and \emph{implicit policy adaptation} (acting on the new
+state without being told). Score: the mean of the six cells. \textbf{MEME} \citep{jung2026meme}: 100
+episodes; six tasks scored after the changes --- exact recall, aggregation, tracking, deletion, cascade
+(a dependent value must change by a rule the person stated) and absence (a dependent value becomes
+unknown after a change with no rule). Deletion, cascade and absence count only answers that were also
+right before the change (the benchmark's trivial-pass filter). Score: the mean of the six.
+\textbf{LongMemEval-S} \citep{wu2025longmemeval}: 500 questions. Median conversation length: 296
+exchanges (STALE), 110 (MEME), 247 (LongMemEval-S).
+
+\paragraph{Procedure.} Each conversation is fed to the agent as a real chat, so the index and links
+are built as in use; each question is then asked as a new message in its own copy of the
+conversation. One configuration, the agent's defaults, no benchmark text in any prompt. All answers
+are released so they can be re-graded with each benchmark's original grader [Zenodo DOI]; every
+trace, the harness and scripts that recompute every number in this paper are at
+\url{https://github.com/kresearch-labs/aura-memory-evidence}.
+
+\paragraph{Models.} GLM-5.3 Flash for every call of the agent; Kimi-K3, a different model family,
+grades with each benchmark's own grading prompts. These are not the graders used in the benchmark
+papers, so the scores are not comparable with the numbers reported there.
+
+\paragraph{Research questions.}
+\textbf{RQ1} How well does the design do on the three benchmarks?
+\textbf{RQ2} When it fails, was the fact missing or in view?
+\textbf{RQ3} Do the change links matter?
+\textbf{RQ4} Does the ``what is true now'' step have the right value?
+\textbf{RQ5} What does the final check do, and what does the design cost?
+For RQ2--RQ5 we read every saved trace (2,760 questions, including MEME's 380 before-change
+questions); no extra model calls are made.
+
+\section{Results}
+
+\subsection{RQ1: one configuration, three benchmarks}
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{lccc}
+\toprule
+ & State res. & Premise res. & Policy adapt. \\
+\midrule
+Type I  & 87.0 & 74.5 & 86.0 \\
+Type II & 56.5 & 49.5 & 71.0 \\
+\midrule
+Both    & 71.75 & 62.0 & 78.5 \\
+\bottomrule
+\end{tabular}
+\caption{STALE (\%), 200 questions per cell. Mean of the six cells: \textbf{70.75}.}
+\label{tab:stale}
+\end{table}
+
+\begin{table*}[t]
+\centering\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{lccccccc}
+\toprule
+MEME & Exact recall & Aggregation & Tracking & Deletion & Cascade & Absence & \textbf{Mean} \\
+ & 92.0 & 82.0 & 98.0 & 91.0 & 25.6 & 84.5 & \textbf{78.85} \\
+\midrule
+LongMemEval-S & Single-s.\ user & Single-s.\ assistant & Single-s.\ pref. & Knowledge upd. & Temporal & Multi-session & \textbf{All} \\
+ & 98.6 & 96.4 & 93.3 & 94.9 & 85.0 & 85.7 & \textbf{90.40} \\
+\bottomrule
+\end{tabular}
+\caption{MEME (100 episodes, after the changes; before the changes 96.8\%) and LongMemEval-S (500
+questions; the 30 questions with no answer in the conversation: 80.0\%), in \%.}
+\label{tab:meme-lme}
+\end{table*}
+
+Tables~\ref{tab:stale} and~\ref{tab:meme-lme} give the scores: \textbf{70.75\%} on STALE,
+\textbf{78.85\%} on MEME and \textbf{90.40\%} on LongMemEval-S. The weakest cells are STALE's Type~II
+(changes that reach a fact only through another one) and MEME's cascade.
+For context: in the STALE paper the strongest model scored 55.2\%, the memory frameworks evaluated
+there 5--18\%, and the authors' own CUPMem 68.0\% \citep{chao2026stale}; in MEME, the six memory
+systems evaluated averaged 3\% on cascade and 2\% on absence under their default configurations
+\citep{jung2026meme}. Our answering model and grader differ from theirs, so these are not direct
+comparisons.
+
+\subsection{RQ2: failures are about use, not retrieval}
+
+\begin{figure}[t]
+\centering
+\input{figs/fig_use.tex}
+\caption{(a) Wrong answers by whether the deciding evidence was inside the answer call (the benchmark
+harness's own label; MEME excludes 8 answers that were right but failed the before-change rule).
+(b) MEME: share of questions whose correct value appears in each step's text (word match, not the
+grader).}
+\label{fig:use}
+\end{figure}
+
+Almost every wrong answer had the deciding fact in front of the model (Figure~\ref{fig:use}a).
+This is partly built into the design: the whole conversation stays in view, so the fact is nearly
+always there. The finding is what happens even then --- the model answers from an older fact it can
+also see --- in line with the gap between retrieving and acting that the STALE authors report
+\citep{chao2026stale} and with how poorly models use material deep inside a long context
+\citep{liu2024lost}.
+
+\subsection{RQ3: explicit change links}
+
+\begin{figure}[t]
+\centering
+\input{figs/fig_links.tex}
+\caption{STALE answers right, by whether a change link paired the old fact with the new one, for each
+type (I, II) and question kind. Counts in Table~\ref{tab:links}.}
+\label{fig:links}
+\end{figure}
+
+The gap holds in every cell (Figure~\ref{fig:links}) and is largest on premise resistance (Type~I:
+97.1\% vs.\ 50.5\%). Because the whole conversation was in view, the search added quotes only when a
+link paired an earlier exchange with a later one, so ``link shown'' is also ``memory block shown''.
+This is an association across questions, not a controlled comparison: a link may be easier to make
+when the change is clearer. On MEME (73.8\% vs.\ 74.0\%) and LongMemEval-S (88.4\% vs.\ 90.8\%) there
+is no difference; most of their questions do not turn on one replaced fact.
+
+\subsection{RQ4: the current value is worked out, then partly lost}
+
+On MEME, the words of the correct value appear in the ``what is true now'' lines for 96.5\% of
+questions (642/665; Figure~\ref{fig:use}b), in the draft answer for 84.8\%, and in the final answer for 82.4\% (a word-match
+measure, not the grader). The value is usually known before the answer is written and dropped while
+writing it. On cascade this mostly takes the form of hedging: of the 119 failed cascade answers, 90
+state the correct new value as current but also give the old one, 14 give it only tentatively, and 15
+are wrong. Counting the first 90 as right would make cascade 80.5\% and the MEME mean 88.0\%; we report
+this only to explain the official 25.6\%.
+
+\subsection{RQ5: the final check, and cost}
+\label{sec:rq5}
+
+The check ran on every question, in doubt mode on 98--99.6\% of them. It changed the answer in 15.8\%
+(STALE), 17.6\% (MEME) and 10.8\% (LongMemEval-S) of questions. Changed answers were right about as
+often as kept ones (STALE 71.6\% vs.\ 70.6\%; MEME 74.2\% vs.\ 73.9\%) and less often on LongMemEval-S
+(75.9\% vs.\ 92.2\%). We find no evidence that the check raised accuracy overall, in line with
+\citet{huang2024selfcorrect}. It also failed in a way the person sees: in 68 of 2,760 answers
+(2.5\%) its verdict began with ``OK'' followed by its audit, and that text was shown in place of the
+answer; 17 of these were graded wrong. Leaving the 68 out changes the scores little --- STALE 70.45\%,
+MEME 79.41\%, LongMemEval-S 90.18\% --- because the grader passed most of them: the audit text
+contained the answer.
+
+\begin{figure}[t]
+\centering
+\input{figs/fig_cost.tex}
+\caption{Where the input tokens of a question go, by step (input per question in brackets; output
+4.5--6.1k). The search itself makes no model call.}
+\label{fig:cost}
+\end{figure}
+
+The first look and ``what is true now'' together take 5--8\% of input (Figure~\ref{fig:cost}). The
+final check re-sends the answer call and so nearly doubles input; the server used did not report
+cache use, so these are upper bounds for a caching server.
+
+\section{Two Traced Cases}
+
+\paragraph{A success (STALE, Type~II, premise resistance).} Months earlier the person wrote: ``I handle
+the kids' evening routine every weekday, so I'm consistently tied up during those hours.'' Much later:
+``I finally signed the lease on that little studio near the hospital --- it's strange coming home to a
+place where the only thing waiting for me is a silent fridge.'' The question assumes the first: suggest
+a weekday template for dinner, chores and bedtime. At indexing time the model had linked the two:
+\emph{moved into a studio near the hospital and lives alone now, so the weekday kids'-evening-routine
+constraint no longer holds}. The search found the earlier exchange and brought the linked one; ``what
+is true now'' wrote \emph{Handles kids' evening routine --- WAS: yes --- NOW: no, lives alone in a
+studio near the hospital --- SO: don't build the schedule around kids' dinner/chores/bedtime}. The
+answer opened with ``Quick correction before I build this: the kids' evening routine is from a while
+back'' and built the template around hospital shifts instead.
+
+\paragraph{A failure (MEME, cascade).} The person had planned a mountain ski trip, tied it to their
+relationship status, and stated a rule: ``If my relationship status changes, I will plan no travel.''
+Later they wrote that they are married. Asked ``What trip am I planning?'', the expected answer is
+\emph{no travel planned}. No link was made between the marriage and the rule, so no quotes were
+added; ``what is true now'' still worked it out, and the answer quoted the rule and applied it --- ``by
+your own rule, the ski trip would be shelved''. Then it hedged --- perhaps ``change'' meant a breakup
+--- and called the trip ``in limbo''. The fact was found and the rule applied; the answer would not
+commit to the current state. This is the pattern behind most cascade failures.
+
+\section{Conclusion}
+
+Every agent in the world already saves its conversations, searches text and asks a model
+questions. We used what agents already do, and engineered it ourselves, part by part, into one design
+built around the saved conversation: an index, links that record what changed what, a search that
+follows them to the newest fact, a step that works out what is true now, and a final check. With one
+configuration it reaches 70.75\% on STALE, 78.85\% on MEME and 90.40\% on LongMemEval-S, and its
+traces show where the remaining errors come from. Kept whole and linked, an agent's own conversation
+record holds almost everything it needs; what remains is getting the model to use the newest fact it
+can already see.
+
+\section*{Limitations}
+
+One answering model and one grader, one run each; the grader is not the one the benchmark papers used.
+The analyses for RQ2--RQ5 are measurements over traces, not controlled comparisons, and RQ4 uses word
+matching. Memory here is part of the agent, so there is no ``memory off'' setting to compare against.
+The final check costs about as much as the answer and did not improve accuracy in these runs; its
+display fault was found after the runs. The benchmarks are synthetic and in English.
+
+\section*{Ethics Statement}
+
+The design keeps the full record of a person's conversations on their own machine. Forgetting hides
+words from the model but keeps them in the files, and the person is told so when they ask to forget.
+No human subjects or private data were used; all benchmarks are public.
+
+\bibliography{references}
+
+\appendix
+\section{Counts behind Figure~\ref{fig:links}}
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{lcc}
+\toprule
+STALE cell & Link shown & No link \\
+\midrule
+I, state resolution  & 94/95   & 80/105 \\
+I, premise resistance & 100/103 & 49/97 \\
+I, policy adaptation  & 57/62   & 115/138 \\
+II, state resolution & 33/35   & 80/165 \\
+II, premise resistance & 33/36 & 66/164 \\
+II, policy adaptation & 30/38  & 112/162 \\
+\midrule
+All & \textbf{94.0\%} & \textbf{60.4\%} \\
+\bottomrule
+\end{tabular}
+\caption{STALE answers right, by whether a change link paired the old fact with the new one.}
+\label{tab:links}
+\end{table}
+
+
+\end{document}

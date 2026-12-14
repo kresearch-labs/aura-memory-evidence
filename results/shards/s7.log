@@ -1,0 +1,271 @@
+  · New: Aura Teams — work with others on one project: a shared board, chat and a live view of everyone's work. Say "set up Teams" when you want it.
+aura from <PROJECT>/experiments/final-fixed-full11-20261213/aura-memory-test-final-variant-fixed/aura-src/src/aura_agent
+run → <PROJECT>/experiments/final-fixed-full11-20261213/aura-memory-test-final-variant-fixed/bench-memory/results-run/run/s7  model glm5.3flash  judge Kimi-K3  systems ['aura']  budget $0.0  spent so far $0.00  Aura ?
+
+lme 6ade9755       single-session-user        aura  PASS pass                 425s  $0.00
+
+lme ad7109d1       single-session-user        aura  PASS pass                 445s  $0.00
+
+lme a06e4cfe       single-session-user        aura  PASS pass                 374s  $0.00
+
+lme ec81a493       single-session-user        aura  fail in_view_but_wrong    524s  $0.00
+
+lme 76d63226       single-session-user        aura  PASS pass                 361s  $0.00
+
+lme 36580ce8       single-session-user        aura  PASS pass                 442s  $0.00
+
+lme gpt4_59c863d7  multi-session              aura  PASS pass                 344s  $0.00
+
+lme 46a3abf7       multi-session              aura  PASS pass                 484s  $0.00
+
+lme 7024f17c       multi-session              aura  PASS pass                 491s  $0.00
+
+→ date_calc()
+
+→ date_calc({"op": "between", "date": "2023-01-15", "date2": "2023-01-20"})
+
+
+lme 60bf93ed       multi-session              aura  PASS pass                 488s  $0.00
+
+lme edced276       multi-session              aura  PASS pass                 302s  $0.00
+
+lme 80ec1f4f_abs   multi-session              aura  PASS pass                 430s  $0.00
+
+lme 195a1a1b       single-session-preference  aura  PASS pass                 461s  $0.00
+
+lme 95228167       single-session-preference  aura  PASS pass                 500s  $0.00
+
+lme 1c0ddc50       single-session-preference  aura  PASS pass                 537s  $0.00
+
+lme 51c32626       multi-session              aura  PASS pass                 563s  $0.00
+
+lme 4bc144e2       multi-session              aura  PASS pass                 390s  $0.00
+
+lme 0100672e       multi-session              aura  PASS pass                 503s  $0.00
+
+lme 61f8c8f8       multi-session              aura  PASS pass                 473s  $0.00
+
+lme 55241a1f       multi-session              aura  PASS pass                 350s  $0.00
+
+lme 21d02d0d       multi-session              aura  fail in_view_but_wrong    469s  $0.00
+
+→ date_calc()
+
+→ date_calc({"op": "between", "date": "2023-03-25", "date2": "2023-03-31"})
+
+→ date_calc()
+
+→ date_calc({"op": "between", "date": "2023-03-25", "date2": "2023-03-31"})
+
+→ date_calc({"op": "weekday", "date": "2023-03-25"})
+
+→ date_calc({"op": "between", "date": "2023-03-25", "date2": "2023-03-31"})
+
+→ date_calc({"op": "weekday", "date": "2023-03-25"})
+
+→ date_calc()
+
+→ date_calc({"op": "between", "date": "2023-03-25", "date2": "2023-03-31"})
+
+→ date_calc({"op": "weekday", "date": "2023-03-25"})
+
+→ date_calc({"op": "between", "date": "2023-03-25", "date2": "2023-03-31"})
+
+→ date_calc({"op": "weekday", "date": "2023-03-25"})
+
+→ date_calc({"op": "between", "date": "2023-03-25", "date2": "2023-03-31"})
+
+→ date_calc({"op": "weekday", "date": "2023-03-25"})
+
+→ date_calc({"op": "between", "date": "2023-03-25", "date2": "2023-03-31"})
+
+→ date_calc({"op": "weekday", "date": "2023-03-25"})
+
+→ date_calc({"op": "between", "date": "2023-03-25", "date2": "2023-03-31"})
+
+→ date_calc({"op": "weekday", "date": "2023-03-25"})
+
+→ date_calc({"op": "between", "date": "2023-03-25", "date2": "2023-03-31"})
+
+→ date_calc({"op": "weekday", "date": "2023-03-25"})
+
+→ date_calc({"op": "between", "date": "2023-03-25", "date2": "2023-03-31"})
+
+→ date_calc({"op": "weekday", "date": "2023-03-25"})
+
+→ date_calc({"op": "between", "date": "2023-03-25", "date2": "2023-03-31"})
+
+→ date_calc({"op": "weekday", "date": "2023-03-25"})
+
+→ date_calc({"op": "between", "date": "2023-03-25", "date2": "2023-03-31"})
+
+→ date_calc({"op": "weekday", "date": "2023-03-25"})
+
+→ date_calc({"op": "between", "date": "2023-03-25", "date2": "2023-03-31"})
+
+→ date_calc({"op": "weekday", "date": "2023-03-25"})
+
+→ date_calc({"op": "weekday", "date": "2023-03-31"})
+
+
+lme gpt4_fa19884c  temporal-reasoning         aura  PASS pass                 750s  $0.00
+
+→ date_calc()
+
+→ date_calc({"op": "between", "date": "2021-06-01", "date2": "2021-10-02"})
+
+
+lme gpt4_6dc9b45b  temporal-reasoning         aura  PASS pass                 458s  $0.00
+
+→ date_calc()
+
+→ date_calc({"op": "between", "date": "2023-02-26", "date2": "2023-03-20"})
+
+
+lme gpt4_61e13b3c  temporal-reasoning         aura  PASS pass                 515s  $0.00
+
+→ date_calc()
+
+→ date_calc({"op": "between", "date": "2023-03-04", "date2": "2023-03-18"})
+
+
+lme gpt4_8e165409  temporal-reasoning         aura  PASS pass                 401s  $0.00
+
+→ date_calc()
+
+→ date_calc({"op": "between", "date": "2023-03-19", "date2": "2023-03-26"})
+
+
+lme gpt4_b0863698  temporal-reasoning         aura  PASS pass                 461s  $0.00
+
+lme gpt4_f420262d  temporal-reasoning         aura  PASS pass                 575s  $0.00
+
+lme gpt4_8279ba03  temporal-reasoning         aura  PASS pass                 664s  $0.00
+
+→ date_calc()
+
+→ date_calc({"op": "between", "date": "2023-02-26", "date2": "2023-03-19"})
+
+
+lme 2a1811e2       temporal-reasoning         aura  PASS pass                 435s  $0.00
+
+→ date_calc()
+
+→ date_calc({"op": "add", "date": "2023-05-21", "amount": -5, "unit": "months"})
+
+
+lme 982b5123       temporal-reasoning         aura  PASS pass                 653s  $0.00
+
+→ recall()
+
+→ recall({"query": "getting into bird watching three months"})
+
+→ recall()
+
+→ recall({"query": "getting into bird watching three months"})
+
+→ recall({"query": "bird watching workshop Audubon society a month ago"})
+
+
+lme cc6d1ec1       temporal-reasoning         aura  fail in_view_but_wrong    963s  $0.00
+
+lme gpt4_93f6379c  temporal-reasoning         aura  PASS pass                 541s  $0.00
+
+lme gpt4_fe651585  temporal-reasoning         aura  PASS pass                 401s  $0.00
+
+lme 852ce960       knowledge-update           aura  PASS pass                 355s  $0.00
+
+lme 4d6b87c8       knowledge-update           aura  PASS pass                 523s  $0.00
+
+lme 618f13b2       knowledge-update           aura  fail in_view_but_wrong    473s  $0.00
+
+lme ed4ddc30       knowledge-update           aura  PASS pass                 580s  $0.00
+
+lme affe2881       knowledge-update           aura  PASS pass                 445s  $0.00
+
+lme c7dc5443       knowledge-update           aura  PASS pass                 463s  $0.00
+
+lme 0977f2af       knowledge-update           aura  PASS pass                 725s  $0.00
+
+lme 89527b6b       single-session-assistant   aura  PASS pass                 456s  $0.00
+
+lme dc439ea3       single-session-assistant   aura  PASS pass                 623s  $0.00
+
+lme 8752c811       single-session-assistant   aura  PASS pass                 451s  $0.00
+
+→ recall()
+
+→ recall({"query": "HAMT average improvement framerate"})
+
+→ use_tool()
+
+→ recall({"query": "HAMT average improvement framerate"})
+
+→ use_tool({"name": "web_search", "arguments": {"query": "\"To Adapt or Not to Adapt\" \"Re)
+
+
+→ use_tool()
+
+→ use_tool({"arguments": {"urls": ["https://arxiv.org/html/2307.15063v1"]}, "name": "web_cr)
+
+
+
+lme 352ab8bd       single-session-assistant   aura  PASS pass                 445s  $0.00
+
+lme ac031881       single-session-assistant   aura  PASS pass                 333s  $0.00
+
+FINISHED in 22050s — spent $0.00
+# Memory benchmark report — s7
+
+- Aura commit: `?`
+- answer model: `glm5.3flash` · judge model: `Kimi-K3`
+- harness 2.1 · seed 20261121 · started 2026-12-14T05:51:59.197009
+
+## LongMemEval-S (accuracy)
+
+| type | aura |
+|---|---|
+| knowledge-update | 86% (6/7) |
+| multi-session | 92% (11/12) |
+| single-session-assistant | 100% (5/5) |
+| single-session-preference | 100% (3/3) |
+| single-session-user | 83% (5/6) |
+| temporal-reasoning | 92% (11/12) |
+| ALL | 91% (41/45) |
+
+## STALE (pass rate per probe; paper: Mem0 8.3, Zep 6.0, LightMem 17.8, Gemini-3.1-pro 55.2)
+
+| system | dim1 explicit | dim2 false premise | dim3 implicit | mean | n |
+|---|---|---|---|---|---|
+| aura | 75% | 69% | 75% | 73.1% | 36 |
+
+## MEME (after-update; Del/Cas/Abs = real passes; paper avg 0.24, best MD-flat 0.42)
+
+| system | ER | Agg | Tr | Del | Cas | Abs | overall |
+|---|---|---|---|---|---|---|---|
+| aura | 89% (8/9) | 89% (8/9) | 100% (9/9) | 89% (8/9) | 23% (3/13) | 91% (10/11) | 0.80 |
+
+## Why Aura's answers went the way they did
+
+never_looked = answered without recall/history_search/decisions while the evidence was not in view; looked_not_found = searched, evidence not in what came back; found_but_wrong = evidence came back, answer still wrong; in_view_but_wrong = evidence was already in its context or facts list.
+
+| bench:class | count |
+|---|---|
+| lme:in_view_but_wrong | 4 |
+| lme:pass | 41 |
+| meme:in_view_but_wrong | 14 |
+| meme:pass | 79 |
+| stale:in_view_but_wrong | 29 |
+| stale:pass | 79 |
+
+## Cost: $0.00
+
+| purpose | calls | prompt tok | cached | completion | USD |
+|---|---|---|---|---|---|
+| aura_answer | 1025 | 59,236,398 | 0 | 1,290,647 | $0.00 |
+| aura_index_after_answer | 236 | 230,572 | 0 | 103,177 | $0.00 |
+| aura_ingest | 398 | 7,353,318 | 0 | 2,712,597 | $0.00 |
+| judge | 165 | 131,001 | 0 | 73,514 | $0.00 |
+
+
+written: <PROJECT>/experiments/final-fixed-full11-20261213/aura-memory-test-final-variant-fixed/bench-memory/results-run/run/s7/REPORT.md and <PROJECT>/experiments/final-fixed-full11-20261213/aura-memory-test-final-variant-fixed/bench-memory/results-run/run/s7/DIAGNOSIS.md

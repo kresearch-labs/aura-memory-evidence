@@ -1,0 +1,7 @@
+pynacl>=1.6.2
+wcwidth>=0.2.13
+keyring>=25.6.0
+numpy>=1.26
+onnxruntime>=1.17
+tokenizers>=0.15
+pyyaml>=6.0

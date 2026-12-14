@@ -1,0 +1,33 @@
+{
+ "usd": 0.0,
+ "by": {
+  "aura_ingest": {
+   "calls": 398,
+   "prompt": 7353318,
+   "cached": 0,
+   "completion": 2712597,
+   "usd": 0.0
+  },
+  "aura_answer": {
+   "calls": 1025,
+   "prompt": 59236398,
+   "cached": 0,
+   "completion": 1290647,
+   "usd": 0.0
+  },
+  "aura_index_after_answer": {
+   "calls": 236,
+   "prompt": 230572,
+   "cached": 0,
+   "completion": 103177,
+   "usd": 0.0
+  },
+  "judge": {
+   "calls": 165,
+   "prompt": 131001,
+   "cached": 0,
+   "completion": 73514,
+   "usd": 0.0
+  }
+ }
+}

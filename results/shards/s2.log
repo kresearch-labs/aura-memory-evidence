@@ -1,0 +1,436 @@
+  · New: Aura Teams — work with others on one project: a shared board, chat and a live view of everyone's work. Say "set up Teams" when you want it.
+aura from <PROJECT>/experiments/final-fixed-full11-20261213/aura-memory-test-final-variant-fixed/aura-src/src/aura_agent
+run → <PROJECT>/experiments/final-fixed-full11-20261213/aura-memory-test-final-variant-fixed/bench-memory/results-run/run/s2  model glm5.3flash  judge Kimi-K3  systems ['aura']  budget $0.0  spent so far $0.00  Aura ?
+
+lme 118b2229       single-session-user        aura  PASS pass                 483s  $0.00
+
+lme c960da58       single-session-user        aura  PASS pass                 557s  $0.00
+
+lme 75499fd8       single-session-user        aura  PASS pass                 420s  $0.00
+
+lme 8550ddae       single-session-user        aura  PASS pass                 423s  $0.00
+
+lme b320f3f8       single-session-user        aura  PASS pass                 353s  $0.00
+
+lme 29f2956b       single-session-user        aura  PASS pass                 321s  $0.00
+
+lme 19b5f2b3_abs   single-session-user        aura  PASS pass                 702s  $0.00
+
+lme gpt4_f2262a51  multi-session              aura  PASS pass                 477s  $0.00
+
+lme 88432d0a       multi-session              aura  fail in_view_but_wrong    424s  $0.00
+
+lme 00ca467f       multi-session              aura  PASS pass                 407s  $0.00
+
+lme d851d5ba       multi-session              aura  fail in_view_but_wrong    403s  $0.00
+
+lme bf659f65       multi-session              aura  fail in_view_but_wrong    470s  $0.00
+
+lme 06878be2       single-session-preference  aura  PASS pass                 329s  $0.00
+
+lme 1a1907b4       single-session-preference  aura  PASS pass                 528s  $0.00
+
+lme b6025781       single-session-preference  aura  fail in_view_but_wrong    459s  $0.00
+
+lme 4f54b7c9       multi-session              aura  PASS pass                 500s  $0.00
+
+lme 3c1045c8       multi-session              aura  PASS pass                 366s  $0.00
+
+lme 91b15a6e       multi-session              aura  PASS pass                 444s  $0.00
+
+lme 1192316e       multi-session              aura  PASS pass                 441s  $0.00
+
+lme 09ba9854       multi-session              aura  PASS pass                 366s  $0.00
+
+lme 37f165cf       multi-session              aura  fail in_view_but_wrong    635s  $0.00
+
+→ use_tool()
+
+→ use_tool({"name": "web_search", "arguments": {"query": "Airport Limousine Bus Narita Airp)
+
+
+→ use_tool()
+
+→ use_tool({"args": "{\"urls\": [\"https://www.limousinebus.co.jp/en/line/detail/Narita-Shi)
+
+
+→ use_tool()
+
+→ use_tool({"args": "{\"url\": \"https://www.limousinebus.co.jp/en/line/detail/Narita-Shinj)
+
+
+→ use_tool()
+
+→ use_tool({"args": "{\"urls\": [\"https://www.limousinebus.co.jp/en/line/detail/Narita-Shi)
+
+
+
+
+lme 09ba9854_abs   multi-session              aura  fail in_view_but_wrong    528s  $0.00
+
+→ recall()
+
+→ recall({"query": "started watering herb garden every morning"})
+
+→ date_calc()
+
+→ recall({"query": "started watering herb garden every morning"})
+
+→ date_calc({"op": "between", "date": "2023-03-22", "date2": "2023-04-15"})
+
+
+lme gpt4_1d4ab0c9  temporal-reasoning         aura  PASS pass                 427s  $0.00
+
+→ date_calc()
+
+→ date_calc({"op": "between", "date": "2023-04-11", "date2": "2023-04-20"})
+
+
+lme gpt4_468eb063  temporal-reasoning         aura  PASS pass                 446s  $0.00
+
+→ date_calc()
+
+→ date_calc({"op": "between", "date": "2022-01-15", "date2": "2022-01-16"})
+
+
+lme gpt4_4ef30696  temporal-reasoning         aura  PASS pass                 605s  $0.00
+
+→ date_calc()
+
+→ date_calc({"op": "between", "date": "2023-02-12", "date2": "2023-03-01"})
+
+
+lme gpt4_af6db32f  temporal-reasoning         aura  PASS pass                 514s  $0.00
+
+→ recall()
+
+→ recall({"query": "Spring Sprint Triathlon 20K bike ride"})
+
+→ recall()
+
+→ recall({"query": "Spring Sprint Triathlon 20K bike ride"})
+
+→ recall({"query": "company annual charity soccer tournament participate"})
+
+→ recall({"query": "Spring Sprint Triathlon 20K bike ride"})
+
+→ recall({"query": "company annual charity soccer tournament participate"})
+
+→ date_calc()
+
+→ recall({"query": "Spring Sprint Triathlon 20K bike ride"})
+
+→ recall({"query": "company annual charity soccer tournament participate"})
+
+→ recall({"query": "Spring Sprint Triathlon 20K bike ride"})
+
+→ recall({"query": "company annual charity soccer tournament participate"})
+
+→ recall({"query": "Spring Sprint Triathlon 20K bike ride"})
+
+→ recall({"query": "company annual charity soccer tournament participate"})
+
+→ recall({"query": "Spring Sprint Triathlon 20K bike ride"})
+
+→ recall({"query": "company annual charity soccer tournament participate"})
+
+→ recall({"query": "Spring Sprint Triathlon 20K bike ride"})
+
+→ recall({"query": "company annual charity soccer tournament participate"})
+
+→ recall({"query": "Spring Sprint Triathlon 20K bike ride"})
+
+→ recall({"query": "company annual charity soccer tournament participate"})
+
+→ recall({"query": "Spring Sprint Triathlon 20K bike ride"})
+
+→ recall({"query": "company annual charity soccer tournament participate"})
+
+→ recall({"query": "Spring Sprint Triathlon 20K bike ride"})
+
+→ recall({"query": "company annual charity soccer tournament participate"})
+
+→ recall({"query": "Spring Sprint Triathlon 20K bike ride"})
+
+→ recall({"query": "company annual charity soccer tournament participate"})
+
+→ recall({"query": "Spring Sprint Triathlon 20K bike ride"})
+
+→ recall({"query": "company annual charity soccer tournament participate"})
+
+→ recall({"query": "Spring Sprint Triathlon 20K bike ride"})
+
+→ recall({"query": "company annual charity soccer tournament participate"})
+
+→ recall({"query": "Spring Sprint Triathlon 20K bike ride"})
+
+→ recall({"query": "company annual charity soccer tournament participate"})
+
+→ recall({"query": "Spring Sprint Triathlon 20K bike ride"})
+
+→ recall({"query": "company annual charity soccer tournament participate"})
+
+→ recall({"query": "Spring Sprint Triathlon 20K bike ride"})
+
+→ recall({"query": "company annual charity soccer tournament participate"})
+
+→ recall({"query": "Spring Sprint Triathlon 20K bike ride"})
+
+→ recall({"query": "company annual charity soccer tournament participate"})
+
+→ recall({"query": "Spring Sprint Triathlon 20K bike ride"})
+
+→ recall({"query": "company annual charity soccer tournament participate"})
+
+→ recall({"query": "Spring Sprint Triathlon 20K bike ride"})
+
+→ recall({"query": "company annual charity soccer tournament participate"})
+
+→ date_calc({"op": "between", "date": "2023-06-17", "date2": "2023-07-01"})
+
+→ recall({"query": "Spring Sprint Triathlon 20K bike ride"})
+
+→ recall({"query": "company annual charity soccer tournament participate"})
+
+→ date_calc({"op": "between", "date": "2023-06-17", "date2": "2023-07-01"})
+
+→ date_calc()
+
+→ recall({"query": "Spring Sprint Triathlon 20K bike ride"})
+
+→ recall({"query": "company annual charity soccer tournament participate"})
+
+→ date_calc({"op": "between", "date": "2023-06-17", "date2": "2023-07-01"})
+
+→ recall({"query": "Spring Sprint Triathlon 20K bike ride"})
+
+→ recall({"query": "company annual charity soccer tournament participate"})
+
+→ date_calc({"op": "between", "date": "2023-06-17", "date2": "2023-07-01"})
+
+→ recall({"query": "Spring Sprint Triathlon 20K bike ride"})
+
+→ recall({"query": "company annual charity soccer tournament participate"})
+
+→ date_calc({"op": "between", "date": "2023-06-17", "date2": "2023-07-01"})
+
+→ recall({"query": "Spring Sprint Triathlon 20K bike ride"})
+
+→ recall({"query": "company annual charity soccer tournament participate"})
+
+→ date_calc({"op": "between", "date": "2023-06-17", "date2": "2023-07-01"})
+
+→ recall({"query": "Spring Sprint Triathlon 20K bike ride"})
+
+→ recall({"query": "company annual charity soccer tournament participate"})
+
+→ date_calc({"op": "between", "date": "2023-06-17", "date2": "2023-07-01"})
+
+→ recall({"query": "Spring Sprint Triathlon 20K bike ride"})
+
+→ recall({"query": "company annual charity soccer tournament participate"})
+
+→ date_calc({"op": "between", "date": "2023-06-17", "date2": "2023-07-01"})
+
+→ recall({"query": "Spring Sprint Triathlon 20K bike ride"})
+
+→ recall({"query": "company annual charity soccer tournament participate"})
+
+→ date_calc({"op": "between", "date": "2023-06-17", "date2": "2023-07-01"})
+
+→ recall({"query": "Spring Sprint Triathlon 20K bike ride"})
+
+→ recall({"query": "company annual charity soccer tournament participate"})
+
+→ date_calc({"op": "between", "date": "2023-06-17", "date2": "2023-07-01"})
+
+→ recall({"query": "Spring Sprint Triathlon 20K bike ride"})
+
+→ recall({"query": "company annual charity soccer tournament participate"})
+
+→ date_calc({"op": "between", "date": "2023-06-17", "date2": "2023-07-01"})
+
+→ recall({"query": "Spring Sprint Triathlon 20K bike ride"})
+
+→ recall({"query": "company annual charity soccer tournament participate"})
+
+→ date_calc({"op": "between", "date": "2023-06-17", "date2": "2023-07-01"})
+
+→ recall({"query": "Spring Sprint Triathlon 20K bike ride"})
+
+→ recall({"query": "company annual charity soccer tournament participate"})
+
+→ date_calc({"op": "between", "date": "2023-06-17", "date2": "2023-07-01"})
+
+→ recall({"query": "Spring Sprint Triathlon 20K bike ride"})
+
+→ recall({"query": "company annual charity soccer tournament participate"})
+
+→ date_calc({"op": "between", "date": "2023-06-17", "date2": "2023-07-01"})
+
+→ recall({"query": "Spring Sprint Triathlon 20K bike ride"})
+
+→ recall({"query": "company annual charity soccer tournament participate"})
+
+→ date_calc({"op": "between", "date": "2023-06-17", "date2": "2023-07-01"})
+
+→ recall({"query": "Spring Sprint Triathlon 20K bike ride"})
+
+→ recall({"query": "company annual charity soccer tournament participate"})
+
+→ date_calc({"op": "between", "date": "2023-06-17", "date2": "2023-07-01"})
+
+→ recall({"query": "Spring Sprint Triathlon 20K bike ride"})
+
+→ recall({"query": "company annual charity soccer tournament participate"})
+
+→ date_calc({"op": "between", "date": "2023-06-17", "date2": "2023-07-01"})
+
+→ recall({"query": "Spring Sprint Triathlon 20K bike ride"})
+
+→ recall({"query": "company annual charity soccer tournament participate"})
+
+→ date_calc({"op": "between", "date": "2023-06-17", "date2": "2023-07-01"})
+
+→ recall({"query": "Spring Sprint Triathlon 20K bike ride"})
+
+→ recall({"query": "company annual charity soccer tournament participate"})
+
+→ date_calc({"op": "between", "date": "2023-06-17", "date2": "2023-07-01"})
+
+→ date_calc({"op": "between", "date": "2023-06-02", "date2": "2023-07-01"})
+
+
+lme gpt4_e061b84g  temporal-reasoning         aura  PASS pass                 543s  $0.00
+
+lme 9a707b82       temporal-reasoning         aura  PASS pass                 420s  $0.00
+
+lme gpt4_2312f94c  temporal-reasoning         aura  PASS pass                 525s  $0.00
+
+lme gpt4_70e84552  temporal-reasoning         aura  PASS pass                 595s  $0.00
+
+lme c9f37c46       temporal-reasoning         aura  PASS pass                 411s  $0.00
+
+→ date_calc()
+
+→ date_calc({"op": "between", "date": "2022-04-15", "date2": "2022-04-22"})
+
+
+lme a3045048       temporal-reasoning         aura  PASS pass                 514s  $0.00
+
+lme gpt4_1a1dc16d  temporal-reasoning         aura  PASS pass                 485s  $0.00
+
+→ recall()
+
+→ recall({"query": "Porsche 991 Turbo S model"})
+
+→ recall()
+
+→ recall({"query": "Porsche 991 Turbo S model"})
+
+→ recall({"query": "Ferrari model started weeks ago Sunday"})
+
+
+lme gpt4_c27434e8_abs temporal-reasoning         aura  PASS pass                 329s  $0.00
+
+lme 9ea5eabc       knowledge-update           aura  PASS pass                 556s  $0.00
+
+lme b6019101       knowledge-update           aura  PASS pass                 494s  $0.00
+
+lme 18bc8abd       knowledge-update           aura  PASS pass                 385s  $0.00
+
+lme 7e974930       knowledge-update           aura  PASS pass                 519s  $0.00
+
+lme dfde3500       knowledge-update           aura  PASS pass                 365s  $0.00
+
+lme ba61f0b9       knowledge-update           aura  PASS pass                 305s  $0.00
+
+lme f685340e_abs   knowledge-update           aura  PASS pass                 430s  $0.00
+
+→ recall()
+
+→ recall({"query": "sexual compulsions fixations impulsivity"})
+
+
+lme ceb54acb       single-session-assistant   aura  PASS pass                 690s  $0.00
+
+lme 8464fc84       single-session-assistant   aura  PASS pass                 506s  $0.00
+
+lme d596882b       single-session-assistant   aura  PASS pass                 472s  $0.00
+
+→ recall()
+
+→ recall({"query": "Mayo Clinic video workplace posture"})
+
+→ use_tool()
+
+→ recall({"query": "Mayo Clinic video workplace posture"})
+
+→ use_tool({"name": "web_crawl", "arguments": {"url": "https://www.youtube.com/watch?v=UfOv)
+
+
+
+→ use_tool()
+
+→ use_tool({"arguments": {"urls": ["https://www.youtube.com/watch?v=LT_dFRnmdGs", "https://)
+
+
+lme 41275add       single-session-assistant   aura  PASS pass                 489s  $0.00
+
+lme e48988bc       single-session-assistant   aura  PASS pass                 389s  $0.00
+
+FINISHED in 21453s — spent $0.00
+# Memory benchmark report — s2
+
+- Aura commit: `?`
+- answer model: `glm5.3flash` · judge model: `Kimi-K3`
+- harness 2.1 · seed 20261121 · started 2026-12-14T05:51:59.196177
+
+## LongMemEval-S (accuracy)
+
+| type | aura |
+|---|---|
+| knowledge-update | 100% (7/7) |
+| multi-session | 58% (7/12) |
+| single-session-assistant | 100% (5/5) |
+| single-session-preference | 67% (2/3) |
+| single-session-user | 100% (7/7) |
+| temporal-reasoning | 100% (12/12) |
+| ALL | 87% (40/46) |
+
+## STALE (pass rate per probe; paper: Mem0 8.3, Zep 6.0, LightMem 17.8, Gemini-3.1-pro 55.2)
+
+| system | dim1 explicit | dim2 false premise | dim3 implicit | mean | n |
+|---|---|---|---|---|---|
+| aura | 68% | 51% | 81% | 66.7% | 37 |
+
+## MEME (after-update; Del/Cas/Abs = real passes; paper avg 0.24, best MD-flat 0.42)
+
+| system | ER | Agg | Tr | Del | Cas | Abs | overall |
+|---|---|---|---|---|---|---|---|
+| aura | 100% (9/9) | 89% (8/9) | 100% (9/9) | 89% (8/9) | 20% (3/15) | 78% (7/9) | 0.79 |
+
+## Why Aura's answers went the way they did
+
+never_looked = answered without recall/history_search/decisions while the evidence was not in view; looked_not_found = searched, evidence not in what came back; found_but_wrong = evidence came back, answer still wrong; in_view_but_wrong = evidence was already in its context or facts list.
+
+| bench:class | count |
+|---|---|
+| lme:in_view_but_wrong | 6 |
+| lme:pass | 40 |
+| meme:in_view_but_wrong | 16 |
+| meme:pass | 77 |
+| stale:in_view_but_wrong | 37 |
+| stale:pass | 74 |
+
+## Cost: $0.00
+
+| purpose | calls | prompt tok | cached | completion | USD |
+|---|---|---|---|---|---|
+| aura_answer | 1037 | 60,888,784 | 0 | 1,274,964 | $0.00 |
+| aura_index_after_answer | 244 | 238,513 | 0 | 94,581 | $0.00 |
+| aura_ingest | 411 | 7,535,007 | 0 | 2,547,564 | $0.00 |
+| judge | 167 | 133,422 | 0 | 72,138 | $0.00 |
+
+
+written: <PROJECT>/experiments/final-fixed-full11-20261213/aura-memory-test-final-variant-fixed/bench-memory/results-run/run/s2/REPORT.md and <PROJECT>/experiments/final-fixed-full11-20261213/aura-memory-test-final-variant-fixed/bench-memory/results-run/run/s2/DIAGNOSIS.md

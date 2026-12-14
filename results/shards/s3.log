@@ -1,0 +1,274 @@
+  · New: Aura Teams — work with others on one project: a shared board, chat and a live view of everyone's work. Say "set up Teams" when you want it.
+aura from <PROJECT>/experiments/final-fixed-full11-20261213/aura-memory-test-final-variant-fixed/aura-src/src/aura_agent
+run → <PROJECT>/experiments/final-fixed-full11-20261213/aura-memory-test-final-variant-fixed/bench-memory/results-run/run/s3  model glm5.3flash  judge Kimi-K3  systems ['aura']  budget $0.0  spent so far $0.00  Aura ?
+
+lme 51a45a95       single-session-user        aura  PASS pass                 417s  $0.00
+
+lme 3b6f954b       single-session-user        aura  PASS pass                 381s  $0.00
+
+lme 21436231       single-session-user        aura  PASS pass                 490s  $0.00
+
+lme 60d45044       single-session-user        aura  PASS pass                 432s  $0.00
+
+lme 19b5f2b3       single-session-user        aura  PASS pass                 320s  $0.00
+
+lme 1faac195       single-session-user        aura  PASS pass                 453s  $0.00
+
+lme 29f2956b_abs   single-session-user        aura  PASS pass                 557s  $0.00
+
+lme dd2973ad       multi-session              aura  PASS pass                 447s  $0.00
+
+lme 80ec1f4f       multi-session              aura  PASS pass                 353s  $0.00
+
+→ date_calc()
+
+→ date_calc({"op": "between", "date": "2023-02-05", "date2": "2023-02-10"})
+
+
+lme b3c15d39       multi-session              aura  PASS pass                 326s  $0.00
+
+lme 5a7937c8       multi-session              aura  PASS pass                 377s  $0.00
+
+lme gpt4_372c3eed  multi-session              aura  PASS pass                 399s  $0.00
+
+lme 75832dbd       single-session-preference  aura  PASS pass                 453s  $0.00
+
+lme 09d032c9       single-session-preference  aura  PASS pass                 497s  $0.00
+
+lme a89d7624       single-session-preference  aura  PASS pass                 442s  $0.00
+
+lme 85fa3a3f       multi-session              aura  PASS pass                 373s  $0.00
+
+lme 60036106       multi-session              aura  PASS pass                 461s  $0.00
+
+lme 27016adc       multi-session              aura  PASS pass                 458s  $0.00
+
+lme 0ea62687       multi-session              aura  PASS pass                 556s  $0.00
+
+→ recall()
+
+→ recall({"query": "542 views YouTube tutorial social media analytics"})
+
+→ recall()
+
+→ recall({"query": "542 views YouTube tutorial social media analytics"})
+
+→ recall({"query": "1456 views Luna laser pointer TikTok"})
+
+
+lme d6062bb9       multi-session              aura  PASS pass                 455s  $0.00
+
+lme 8e91e7d9       multi-session              aura  PASS pass                 370s  $0.00
+
+→ date_calc()
+
+→ date_calc({"op": "between", "date": "2023-01-08", "date2": "2023-01-15"})
+
+
+lme gpt4_59149c77  temporal-reasoning         aura  PASS pass                 555s  $0.00
+
+→ date_calc()
+
+→ date_calc({"op": "between", "date": "2023-04-16", "date2": "2023-05-06"})
+
+
+lme gpt4_e072b769  temporal-reasoning         aura  PASS pass                 483s  $0.00
+
+lme gpt4_7abb270c  temporal-reasoning         aura  fail in_view_but_wrong    727s  $0.00
+
+lme gpt4_ec93e27f  temporal-reasoning         aura  PASS pass                 507s  $0.00
+
+→ date_calc()
+
+→ date_calc({"op": "between", "date": "2023-02-10", "date2": "2023-03-01"})
+
+
+lme eac54adc       temporal-reasoning         aura  PASS pass                 406s  $0.00
+
+→ recall()
+
+→ recall({"query": "received jewelry Saturday aunt chandelier"})
+
+→ recall()
+
+→ recall({"query": "received jewelry Saturday aunt chandelier"})
+
+→ recall({"query": "got from my aunt last Saturday gift"})
+
+
+lme 71017277       temporal-reasoning         aura  fail in_view_but_wrong    326s  $0.00
+
+→ recall()
+
+→ recall({"query": "influencer promoted product 10,000 followers"})
+
+→ recall()
+
+→ recall({"query": "influencer promoted product 10,000 followers"})
+
+→ recall({"query": "signed a contract with my first client"})
+
+→ recall({"query": "influencer promoted product 10,000 followers"})
+
+→ recall({"query": "signed a contract with my first client"})
+
+→ recall()
+
+→ recall({"query": "influencer promoted product 10,000 followers"})
+
+→ recall({"query": "signed a contract with my first client"})
+
+→ recall({"query": "influencer promoted product 10,000 followers"})
+
+→ recall({"query": "signed a contract with my first client"})
+
+→ recall({"query": "influencer promoted product 10,000 followers"})
+
+→ recall({"query": "signed a contract with my first client"})
+
+→ recall({"query": "influencer promoted product 10,000 followers"})
+
+→ recall({"query": "signed a contract with my first client"})
+
+→ recall({"query": "influencer promoted product 10,000 followers"})
+
+→ recall({"query": "signed a contract with my first client"})
+
+→ recall({"query": "influencer promoted product 10,000 followers"})
+
+→ recall({"query": "signed a contract with my first client"})
+
+→ recall({"query": "influencer promoted product 10,000 followers"})
+
+→ recall({"query": "signed a contract with my first client"})
+
+→ recall({"query": "influencer promoted product 10,000 followers"})
+
+→ recall({"query": "signed a contract with my first client"})
+
+→ recall({"query": "influencer promoted product 10,000 followers"})
+
+→ recall({"query": "signed a contract with my first client"})
+
+→ recall({"query": "just launched my website business plan outline"})
+
+
+lme eac54add       temporal-reasoning         aura  PASS pass                 560s  $0.00
+
+→ date_calc()
+
+→ date_calc({"op": "between", "date": "2023-01-10", "date2": "2023-01-17"})
+
+
+lme 0bb5a684       temporal-reasoning         aura  PASS pass                 415s  $0.00
+
+lme a3838d2b       temporal-reasoning         aura  fail in_view_but_wrong    439s  $0.00
+
+lme gpt4_2c50253f  temporal-reasoning         aura  PASS pass                 414s  $0.00
+
+lme gpt4_d31cdae3  temporal-reasoning         aura  PASS pass                 475s  $0.00
+
+→ recall()
+
+→ recall({"query": "necklace Tiffany's last weekend"})
+
+
+lme gpt4_2f584639  temporal-reasoning         aura  PASS pass                 481s  $0.00
+
+→ history_search()
+
+→ history_search({"query": "Tom became a parent", "limit": 10})
+
+→ history_search()
+
+→ history_search({"query": "Tom became a parent", "limit": 10})
+
+→ history_search({"query": "\"Tom\"", "limit": 10})
+
+
+lme gpt4_fe651585_abs temporal-reasoning         aura  PASS pass                 428s  $0.00
+
+lme 07741c44       knowledge-update           aura  PASS pass                 387s  $0.00
+
+lme 45dc21b6       knowledge-update           aura  PASS pass                 380s  $0.00
+
+lme db467c8c       knowledge-update           aura  PASS pass                 424s  $0.00
+
+lme 603deb26       knowledge-update           aura  PASS pass                 461s  $0.00
+
+lme 69fee5aa       knowledge-update           aura  PASS pass                 356s  $0.00
+
+lme 42ec0761       knowledge-update           aura  PASS pass                 436s  $0.00
+
+lme 89941a94       knowledge-update           aura  PASS pass                 522s  $0.00
+
+lme f523d9fe       single-session-assistant   aura  PASS pass                 485s  $0.00
+
+→ recall()
+
+→ recall({"query": "newspaper flower vase sealant Mod Podge"})
+
+
+lme 8aef76bc       single-session-assistant   aura  PASS pass                 517s  $0.00
+
+lme e3fc4d6e       single-session-assistant   aura  PASS pass                 502s  $0.00
+
+lme 4388e9dd       single-session-assistant   aura  PASS pass                 406s  $0.00
+
+lme 1de5cff2       single-session-assistant   aura  PASS pass                 790s  $0.00
+
+FINISHED in 20902s — spent $0.00
+# Memory benchmark report — s3
+
+- Aura commit: `?`
+- answer model: `glm5.3flash` · judge model: `Kimi-K3`
+- harness 2.1 · seed 20261121 · started 2026-12-14T05:51:59.196172
+
+## LongMemEval-S (accuracy)
+
+| type | aura |
+|---|---|
+| knowledge-update | 100% (7/7) |
+| multi-session | 100% (11/11) |
+| single-session-assistant | 100% (5/5) |
+| single-session-preference | 100% (3/3) |
+| single-session-user | 100% (7/7) |
+| temporal-reasoning | 77% (10/13) |
+| ALL | 93% (43/46) |
+
+## STALE (pass rate per probe; paper: Mem0 8.3, Zep 6.0, LightMem 17.8, Gemini-3.1-pro 55.2)
+
+| system | dim1 explicit | dim2 false premise | dim3 implicit | mean | n |
+|---|---|---|---|---|---|
+| aura | 78% | 65% | 84% | 75.7% | 37 |
+
+## MEME (after-update; Del/Cas/Abs = real passes; paper avg 0.24, best MD-flat 0.42)
+
+| system | ER | Agg | Tr | Del | Cas | Abs | overall |
+|---|---|---|---|---|---|---|---|
+| aura | 89% (8/9) | 89% (8/9) | 100% (9/9) | 89% (8/9) | 19% (3/16) | 100% (10/10) | 0.81 |
+
+## Why Aura's answers went the way they did
+
+never_looked = answered without recall/history_search/decisions while the evidence was not in view; looked_not_found = searched, evidence not in what came back; found_but_wrong = evidence came back, answer still wrong; in_view_but_wrong = evidence was already in its context or facts list.
+
+| bench:class | count |
+|---|---|
+| lme:in_view_but_wrong | 3 |
+| lme:pass | 43 |
+| meme:in_view_but_wrong | 16 |
+| meme:pass | 81 |
+| stale:in_view_but_wrong | 27 |
+| stale:pass | 84 |
+
+## Cost: $0.00
+
+| purpose | calls | prompt tok | cached | completion | USD |
+|---|---|---|---|---|---|
+| aura_answer | 1054 | 60,798,260 | 0 | 1,221,799 | $0.00 |
+| aura_index_after_answer | 248 | 242,143 | 0 | 95,198 | $0.00 |
+| aura_ingest | 415 | 7,547,918 | 0 | 2,647,610 | $0.00 |
+| judge | 171 | 132,765 | 0 | 69,749 | $0.00 |
+
+
+written: <PROJECT>/experiments/final-fixed-full11-20261213/aura-memory-test-final-variant-fixed/bench-memory/results-run/run/s3/REPORT.md and <PROJECT>/experiments/final-fixed-full11-20261213/aura-memory-test-final-variant-fixed/bench-memory/results-run/run/s3/DIAGNOSIS.md

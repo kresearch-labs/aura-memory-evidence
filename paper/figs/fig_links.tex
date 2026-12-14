@@ -1,0 +1,21 @@
+% Figure 2 -- STALE answers right, with vs without a change link shown (counts in Table 6).
+\begin{tikzpicture}
+\begin{axis}[papr,
+  xbar, scale only axis, width=0.6\columnwidth, height=6.2cm, bar width=5pt,
+  xmin=0, xmax=112, xtick={0,25,50,75,100}, xlabel={\% right}, xlabel style={text=InkSoft},
+  y dir=reverse, ytick=data, enlarge y limits=0.08,
+  symbolic y coords={I state res.,I premise res.,I policy adapt.,II state res.,II premise res.,II policy adapt.,All},
+  nodes near coords, every node near coord/.append style={font=\sffamily\tiny, text=black!80, anchor=west, inner xsep=1.5pt},
+  nodes near coords align={horizontal},
+  point meta=explicit symbolic,
+  reverse legend, legend style={at={(0.5,1.02)}, anchor=south},
+  ]
+\addplot[fill=SerB, draw=white, line width=0.6pt, area legend] coordinates {
+  (76.2,I state res.) [76] (50.5,I premise res.) [51] (83.3,I policy adapt.) [83]
+  (48.5,II state res.) [48] (40.2,II premise res.) [40] (69.1,II policy adapt.) [69] (60.4,All) [60.4]};
+\addplot[fill=SerA, draw=white, line width=0.6pt, area legend] coordinates {
+  (98.9,I state res.) [99] (97.1,I premise res.) [97] (91.9,I policy adapt.) [92]
+  (94.3,II state res.) [94] (91.7,II premise res.) [92] (78.9,II policy adapt.) [79] (94.0,All) [94.0]};
+\legend{no link, link shown}
+\end{axis}
+\end{tikzpicture}

@@ -1,0 +1,30 @@
+% Figure 3 -- (a) wrong answers whose deciding fact was in view; (b) MEME: where the right value is lost.
+\begin{tikzpicture}
+\begin{axis}[papr, name=a,
+  xbar stacked, scale only axis, width=0.6\columnwidth, height=1.9cm, bar width=7pt,
+  xmin=0, xmax=100, xtick={0,25,50,75,100}, xlabel={\% of wrong answers}, xlabel style={text=InkSoft},
+  y dir=reverse, ytick=data, enlarge y limits=0.3,
+  symbolic y coords={STALE,MEME,LongMemEval-S},
+  legend style={at={(0.0,1.04)}, anchor=south west},
+  title={(a) Deciding fact already in view}, title style={font=\sffamily\scriptsize\bfseries, at={(0,1.30)}, anchor=south west},
+  ]
+\addplot[fill=SerA, draw=white, line width=0.8pt,
+  nodes near coords, point meta=explicit symbolic,
+  every node near coord/.append style={font=\sffamily\tiny\bfseries, text=white, anchor=east, xshift=-1pt}]
+  coordinates {(97.7,STALE) [97.7\% (343)] (95.9,MEME) [95.9\% (162)] (89.6,LongMemEval-S) [89.6\% (43)]};
+\addplot[fill=SerB, draw=white, line width=0.8pt] coordinates {(2.3,STALE) (4.1,MEME) (10.4,LongMemEval-S)};
+\legend{in view, not in view}
+\end{axis}
+\begin{axis}[papr, at={(a.south west)}, yshift=-1.6cm, anchor=north west,
+  xbar, scale only axis, width=0.6\columnwidth, height=1.8cm, bar width=7pt,
+  xmin=0, xmax=112, xtick={0,25,50,75,100}, xlabel={\% of MEME questions (after the change)}, xlabel style={text=InkSoft},
+  y dir=reverse, ytick=data, enlarge y limits=0.3,
+  symbolic y coords={what is true now,draft answer,final answer},
+  nodes near coords, point meta=explicit symbolic,
+  every node near coord/.append style={font=\sffamily\tiny, text=black!80, anchor=west, inner xsep=1.5pt},
+  title={(b) Right value present in \dots}, title style={font=\sffamily\scriptsize\bfseries, at={(0,1.04)}, anchor=south west},
+  ]
+\addplot[fill=SerA, draw=white, line width=0.6pt] coordinates
+  {(96.5,what is true now) [96.5] (84.8,draft answer) [84.8] (82.4,final answer) [82.4]};
+\end{axis}
+\end{tikzpicture}
