@@ -27,7 +27,7 @@
 \renewcommand{\floatpagefraction}{0.75}
 \newcommand{\pct}[1]{#1\%}
 
-\title{The Chat Is the Memory: Long-Running Agents Fail by\\Using Old Facts, Not by Losing Them}
+\title{Logbook: Long-Term Agent Memory\\Built on the Conversation Itself}
 
 \author{King \\
   \texttt{the.king.researcher@gmail.com} \\
@@ -39,8 +39,8 @@
 \begin{abstract}
 A long-running agent already writes down every exchange of its conversations, word for word, yet when
 the conversation grows it usually works from a summary or a store of extracted notes. We ask what
-happens if the saved conversation itself is the memory. We describe the memory design of Aura, an
-open-source agent: every exchange is kept and indexed; a model call links each new exchange to the
+happens if the saved conversation itself is the memory. We describe Logbook, the memory design of
+Aura, an open-source agent: every exchange is kept and indexed; a model call links each new exchange to the
 earlier ones it changes, including changes that are only implied; before each answer, code searches
 the conversation, follows those links to the newest version of each fact, and a short model call
 states what is true now; a final check re-reads the draft against the changes found. With one
@@ -67,7 +67,9 @@ loses details and, worse, loses \emph{order}: a summary that says the person liv
 evenings does not say that a later message replaced both. Yet the exact record is not lost. Agents
 save every message to disk as they go, for resuming and for logs. None of the pieces is new on its own: every agent already keeps this record, searches text and calls a model. What we engineered is how these pieces work together.
 
-This paper takes that record as the memory. The design keeps every exchange as written, makes it
+This paper takes that record as the memory. We call the design \emph{Logbook}: like a ship's
+logbook, it is written as things happen, never rewritten, and a correction is a new entry that
+points back to the one it corrects. The design keeps every exchange as written, makes it
 searchable, and adds one structure the record does not have on its own: explicit links from an
 earlier exchange to the later exchange that changes it. Everything memory adds about the past is
 quoted from what the person actually said, with its date, beside whatever later replaced it.
@@ -112,7 +114,9 @@ the choice to keep the full record; we differ in what is added to it --- links b
 \paragraph{Extracted memory stores.} Mem0 extracts, consolidates and retrieves salient facts, with a
 graph variant \citep{chhikara2025mem0}. Zep builds a temporally-aware knowledge graph
 \citep{rasmussen2025zep}. A-Mem organises notes in the Zettelkasten style, generating links between
-notes and letting old notes evolve \citep{xu2025amem}. These systems answer from what was extracted;
+notes and letting old notes evolve \citep{xu2025amem}. In LEDGER, a model proposes facts and
+explicit rules decide which value is current, which source to trust and what to delete, with a
+search over raw conversation turns for what the facts do not cover \citep{islam2026ledger}. These systems answer from what was extracted;
 our design never answers from a derived note alone --- derived lines point back to quoted words.
 
 \paragraph{What to store and how to read it.} LongMemEval separates memory into indexing, retrieval
@@ -154,7 +158,7 @@ only). Bottom: what is kept as the conversation goes on; dashed arrows show whic
 \label{fig:flow}
 \end{figure*}
 
-Figure~\ref{fig:flow} shows the whole design.
+Figure~\ref{fig:flow} shows Logbook as a whole.
 
 \paragraph{The record.} Every exchange is written to the chat file as it happens and never rewritten.
 Files hold about 100k tokens; a full file is closed and the conversation continues in the next. The
@@ -230,7 +234,7 @@ exchanges (STALE), 110 (MEME), 247 (LongMemEval-S).
 \paragraph{Procedure.} Each conversation is fed to the agent as a real chat, so the index and links
 are built as in use; each question is then asked as a new message in its own copy of the
 conversation. One configuration, the agent's defaults, no benchmark text in any prompt. All answers
-are released so they can be re-graded with each benchmark's original grader [Zenodo DOI]; every
+are released so they can be re-graded with each benchmark's original grader (\url{https://doi.org/10.5281/zenodo.25215222}); every
 trace, the harness and scripts that recompute every number in this paper are at
 \url{https://github.com/kresearch-labs/aura-memory-evidence}.
 
@@ -391,7 +395,7 @@ commit to the current state. This is the pattern behind most cascade failures.
 
 Every agent in the world already saves its conversations, searches text and asks a model
 questions. We used what agents already do, and engineered it ourselves, part by part, into one design
-built around the saved conversation: an index, links that record what changed what, a search that
+built around the saved conversation, Logbook: an index, links that record what changed what, a search that
 follows them to the newest fact, a step that works out what is true now, and a final check. With one
 configuration it reaches 70.75\% on STALE, 78.85\% on MEME and 90.40\% on LongMemEval-S, and its
 traces show where the remaining errors come from. Kept whole and linked, an agent's own conversation

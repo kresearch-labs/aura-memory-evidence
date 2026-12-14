@@ -3,7 +3,7 @@
 The final answers of the Aura agent on three long-term memory benchmarks, with our grader's verdict for each,
 released so that anyone can re-grade them with each benchmark's original grader.
 
-Paper: *The Chat Is the Memory: Long-Running Agents Fail by Using Old Facts, Not by Losing Them* (King).
+Paper: *Logbook: Long-Term Agent Memory Built on the Conversation Itself* (King).
 Code: https://github.com/kresearch-labs/aura-agent
 
 ## What was run

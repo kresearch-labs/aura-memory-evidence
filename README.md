@@ -1,11 +1,10 @@
-# Aura memory — evidence
+# Logbook — evidence
 
-Everything behind the numbers in the paper *The Chat Is the Memory: Long-Running Agents Fail by Using Old
-Facts, Not by Losing Them* (King): every graded answer, every step of every question, the test harness,
+Everything behind the numbers in the paper *Logbook: Long-Term Agent Memory Built on the Conversation Itself* (King): every graded answer, every step of every question, the test harness,
 scripts that recompute the numbers, and the paper source.
 
-- Agent with this memory design: [kresearch-labs/aura-agent](https://github.com/kresearch-labs/aura-agent)
-- Answers for re-grading: [Zenodo DOI]
+- Logbook is the memory design of Aura: [kresearch-labs/aura-agent](https://github.com/kresearch-labs/aura-agent)
+- Answers for re-grading: [https://doi.org/10.5281/zenodo.25215222](https://doi.org/10.5281/zenodo.25215222)
 
 ## 💡 Why this repository exists
 
