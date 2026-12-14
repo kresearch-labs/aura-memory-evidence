@@ -113,7 +113,10 @@ experiences as a memory stream and retrieve from it by recency, importance and r
 reflections on top \citep{park2023generative}. MemGPT pages information between the context window
 and external storage, like an operating system's virtual memory \citep{packer2023memgpt}. We share
 the choice to keep the full record; we differ in what is added to it --- links between changed facts
---- and in keeping the conversation itself in the model's view until the window is full.
+--- and in keeping the conversation itself in the model's view until the window is full. Zero-Mem also keeps the original interaction traces as its source of record, and organises
+them with an entity graph and a session timeline built without any model call; when evidence
+conflicts, fixed rules discard it \citep{xiao2026zeromem}. Logbook instead has the model link a
+change to what it changes and shows the old and the new side by side.
 
 \paragraph{Extracted memory stores.} Mem0 extracts, consolidates and retrieves salient facts, with a
 graph variant \citep{chhikara2025mem0}. Zep builds a temporally-aware knowledge graph
