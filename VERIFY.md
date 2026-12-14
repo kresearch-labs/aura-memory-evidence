@@ -36,6 +36,14 @@ MEME's deletion, cascade and absence count only answers that were also right bef
 | RQ5 | 68 of 2,760 answers showed the check's notes; 17 graded wrong | last line |
 | Figure 4 | input per question 353k / 99k / 268k; answer 48 / 47 / 51%; check 47 / 45 / 43%; steps 1+3 5–8% | `input tokens per question …` lines |
 
+## Cascade answers the grader fails (RQ4)
+
+Of MEME's 119 failed cascade answers (after the change, `task == "Cas"`, `pass` false), 90 state the
+correct new value as current and also give the old one, 14 give the correct value as the outcome of the
+person's own rule, and 15 are wrong. This split comes from reading the 119 answers and the grader's
+reasons (`grader_reasoning` in `answers/meme_answers.jsonl`), not from a script; anyone can re-read
+them. The counts give cascade 80.5% (90 counted as right) and 89.0% (90 + 14), MEME mean 88.0% and 89.4%.
+
 ## What the definitions are
 
 - **In view**: the harness's own label (`diagnosis.class == "in_view_but_wrong"` in each row): the

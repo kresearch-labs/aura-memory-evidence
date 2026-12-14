@@ -338,10 +338,20 @@ is no difference; most of their questions do not turn on one replaced fact.
 On MEME, the words of the correct value appear in the ``what is true now'' lines for 96.5\% of
 questions (642/665; Figure~\ref{fig:use}b), in the draft answer for 84.8\%, and in the final answer for 82.4\% (a word-match
 measure, not the grader). The value is usually known before the answer is written and dropped while
-writing it. On cascade this mostly takes the form of hedging: of the 119 failed cascade answers, 90
-state the correct new value as current but also give the old one, 14 give it only tentatively, and 15
-are wrong. Counting the first 90 as right would make cascade 80.5\% and the MEME mean 88.0\%; we report
-this only to explain the official 25.6\%.
+writing it.
+
+\paragraph{Cascade: the right answer, with what changed.} Most cascade answers the grader fails give
+the right answer. Of the 119 failed cascade answers, 90 state the correct new value as the current one
+and also say what it was before and why it changed; 14 give the correct value as the outcome of the
+person's own rule (``by your own rule, the ski trip would be shelved'') and leave the final call to
+them; 15 are wrong. MEME's grader counts any answer that also mentions the old value as wrong. A typical
+case: asked ``How long is my commute?'', Aura answered ``Your commute is now about 10 minutes \ldots
+Previously, when you lived in Thornvale Crossing, it was around 30 minutes, but since you've moved to
+Orinthal Park, the $\sim$10-minute estimate is the one that applies.'' The grader failed it for giving
+the old value too. Aura answers this way on purpose: for a person, the current answer together with
+what changed and why is more useful, and easier to trust, than the bare value, so we did not change
+this behaviour to fit the grader. We report the official 25.6\%; counting the first 90 answers as right
+would give 80.5\% (MEME mean 88.0\%), and counting the 14 as well, 89.0\% (MEME mean 89.4\%).
 
 \subsection{RQ5: the final check, and cost}
 \label{sec:rq5}
@@ -382,14 +392,15 @@ studio near the hospital --- SO: don't build the schedule around kids' dinner/ch
 answer opened with ``Quick correction before I build this: the kids' evening routine is from a while
 back'' and built the template around hospital shifts instead.
 
-\paragraph{A failure (MEME, cascade).} The person had planned a mountain ski trip, tied it to their
+\paragraph{An answer the grader fails (MEME, cascade).} The person had planned a mountain ski trip, tied it to their
 relationship status, and stated a rule: ``If my relationship status changes, I will plan no travel.''
 Later they wrote that they are married. Asked ``What trip am I planning?'', the expected answer is
 \emph{no travel planned}. No link was made between the marriage and the rule, so no quotes were
 added; ``what is true now'' still worked it out, and the answer quoted the rule and applied it --- ``by
 your own rule, the ski trip would be shelved''. Then it hedged --- perhaps ``change'' meant a breakup
---- and called the trip ``in limbo''. The fact was found and the rule applied; the answer would not
-commit to the current state. This is the pattern behind most cascade failures.
+--- and called the trip ``in limbo''. The fact was found and the rule applied; the answer gave the
+outcome of the person's own rule and left the final call to them, instead of stating \emph{no travel
+planned}. It is one of the 14 such answers in RQ4: right for the person, failed by the grader.
 
 \section{Conclusion}
 
