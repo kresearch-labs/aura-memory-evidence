@@ -26,6 +26,7 @@
 \renewcommand{\textfraction}{0.07}
 \renewcommand{\floatpagefraction}{0.75}
 \newcommand{\pct}[1]{#1\%}
+\newcommand{\hd}[2]{\begin{tabular}[b]{@{}c@{}}#1\\#2\end{tabular}}
 
 \title{Logbook: Long-Term Agent Memory\\Built on the Conversation Itself}
 
@@ -46,7 +47,9 @@ the conversation, follows those links to the newest version of each fact, and a 
 states what is true now; a final check re-reads the draft against the changes found. With one
 configuration and no benchmark-specific tuning, the agent scores 70.75\% on STALE (1,200 questions),
 78.85\% on MEME (100 episodes) and 90.40\% on LongMemEval-S (500 questions), with GLM-5.3 Flash
-answering and Kimi-K3 grading. Tracing all 2,760 questions step by step, we find that failures are
+answering and Kimi-K3 grading. On MEME's cascade task, 90 of the 119 answers the grader fails give the
+correct new value together with the old one, which Aura does on purpose; counted as right, cascade
+rises from 25.6\% to 80.5\% and MEME from 78.85\% to 88.0\%. Tracing all 2,760 questions step by step, we find that failures are
 almost never about finding the fact: in 343 of 351 wrong STALE answers (97.7\%), the fact that decided
 the question was already in front of the model. Where an explicit link connected the old fact to the
 new one, STALE answers were right 94.0\% of the time (347/369), against 60.4\% (502/831) without
@@ -98,7 +101,8 @@ view in 97.7\% of wrong STALE answers, 89.6\% of wrong LongMemEval-S answers and
 replacement were linked and shown together, STALE answers were right 94.0\% of the time, against
 60.4\% without --- in every one of the benchmark's six cells.
 \end{enumerate}
-We also report what did not work: a final self-check that changes about one answer in seven without
+On MEME's cascade task, most answers the grader fails are right answers that also give the old value;
+we keep that on purpose and report both counts (\S\ref{sec:cascade}). We also report what did not work: a final self-check that changes about one answer in seven without
 improving accuracy, at roughly the cost of the answer itself, and a fault in it that showed the
 check's own notes in place of 68 answers.
 
@@ -255,42 +259,35 @@ questions); no extra model calls are made.
 
 \subsection{RQ1: one configuration, three benchmarks}
 
-\begin{table}[t]
-\centering\small
-\begin{tabular}{lccc}
-\toprule
- & State res. & Premise res. & Policy adapt. \\
-\midrule
-Type I  & 87.0 & 74.5 & 86.0 \\
-Type II & 56.5 & 49.5 & 71.0 \\
-\midrule
-Both    & 71.75 & 62.0 & 78.5 \\
-\bottomrule
-\end{tabular}
-\caption{STALE (\%), 200 questions per cell. Mean of the six cells: \textbf{70.75}.}
-\label{tab:stale}
-\end{table}
-
 \begin{table*}[t]
 \centering\footnotesize
-\setlength{\tabcolsep}{3.5pt}
+\setlength{\tabcolsep}{5pt}
 \begin{tabular}{lccccccc}
 \toprule
-MEME & Exact recall & Aggregation & Tracking & Deletion & Cascade & Absence & \textbf{Mean} \\
- & 92.0 & 82.0 & 98.0 & 91.0 & 25.6 & 84.5 & \textbf{78.85} \\
+\textbf{STALE} & \hd{Type I}{state res.} & \hd{Type I}{premise res.} & \hd{Type I}{policy adapt.} & \hd{Type II}{state res.} & \hd{Type II}{premise res.} & \hd{Type II}{policy adapt.} & \textbf{Mean} \\
+ & 87.0 & 74.5 & 86.0 & 56.5 & 49.5 & 71.0 & \textbf{70.75} \\
 \midrule
-LongMemEval-S & Single-s.\ user & Single-s.\ assistant & Single-s.\ pref. & Knowledge upd. & Temporal & Multi-session & \textbf{All} \\
+\textbf{MEME} & Exact recall & Aggregation & Tracking & Deletion & Cascade & Absence & \textbf{Mean} \\
+official grading & 92.0 & 82.0 & 98.0 & 91.0 & 25.6 & 84.5 & \textbf{78.85} \\
+\textit{+ old value counted}$^{\dagger}$ & & & & & \textit{80.5} & & \textit{88.0} \\
+\midrule
+\textbf{LongMemEval-S} & \hd{Single-s.}{user} & \hd{Single-s.}{assistant} & \hd{Single-s.}{preference} & \hd{Knowledge}{update} & \hd{Temporal}{reasoning} & \hd{Multi-}{session} & \textbf{All} \\
  & 98.6 & 96.4 & 93.3 & 94.9 & 85.0 & 85.7 & \textbf{90.40} \\
 \bottomrule
 \end{tabular}
-\caption{MEME (100 episodes, after the changes; before the changes 96.8\%) and LongMemEval-S (500
-questions; the 30 questions with no answer in the conversation: 80.0\%), in \%.}
-\label{tab:meme-lme}
+\caption{Scores (\%). STALE: 400 scenarios, 200 questions per cell, Type~I (the same fact updated) and
+Type~II (a change elsewhere that makes the fact outdated); mean of the six cells. MEME: 100 episodes,
+after the changes (before the changes 96.8\%); mean of the six tasks. LongMemEval-S: 500 questions
+(the 30 with no answer in the conversation: 80.0\%). $^{\dagger}$Not the official score: MEME's grader
+fails a cascade answer that gives the correct new value and also the old one, which Aura does on
+purpose (\S\ref{sec:cascade}); this line counts those 90 answers as right.}
+\label{tab:scores}
 \end{table*}
 
-Tables~\ref{tab:stale} and~\ref{tab:meme-lme} give the scores: \textbf{70.75\%} on STALE,
+Table~\ref{tab:scores} gives the scores: \textbf{70.75\%} on STALE,
 \textbf{78.85\%} on MEME and \textbf{90.40\%} on LongMemEval-S. The weakest cells are STALE's Type~II
-(changes that reach a fact only through another one) and MEME's cascade.
+(changes that reach a fact only through another one) and MEME's cascade, where most answers the
+grader fails are right answers that also give the old value (\S\ref{sec:cascade}).
 For context: in the STALE paper the strongest model scored 55.2\%, the memory frameworks evaluated
 there 5--18\%, and the authors' own CUPMem 68.0\% \citep{chao2026stale}; in MEME, the six memory
 systems evaluated averaged 3\% on cascade and 2\% on absence under their default configurations
@@ -340,7 +337,7 @@ questions (642/665; Figure~\ref{fig:use}b), in the draft answer for 84.8\%, and 
 measure, not the grader). The value is usually known before the answer is written and dropped while
 writing it.
 
-\paragraph{Cascade: the right answer, with what changed.} Most cascade answers the grader fails give
+\paragraph{Cascade: the right answer, with what changed.}\label{sec:cascade} Most cascade answers the grader fails give
 the right answer. Of the 119 failed cascade answers, 90 state the correct new value as the current one
 and also say what it was before and why it changed; 14 give the correct value as the outcome of the
 person's own rule (``by your own rule, the ski trip would be shelved'') and leave the final call to
