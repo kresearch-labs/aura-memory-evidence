@@ -47,9 +47,9 @@ the conversation, follows those links to the newest version of each fact, and a 
 states what is true now; a final check re-reads the draft against the changes found. With one
 configuration and no benchmark-specific tuning, the agent scores 70.75\% on STALE (1,200 questions),
 78.85\% on MEME (100 episodes) and 90.40\% on LongMemEval-S (500 questions), with GLM-5.3 Flash
-answering and Kimi-K3 grading. On MEME's cascade task, 90 of the 119 answers the grader fails give the
+answering and Kimi-K3 grading. On MEME's cascade task, 89 of the 119 answers the grader fails give the
 correct new value together with the old one, which Aura does on purpose; counted as right, cascade
-rises from 25.6\% to 80.5\% and MEME from 78.85\% to 88.0\%. Tracing all 2,760 questions step by step, we find that failures are
+rises from 25.6\% to 79.9\% and MEME from 78.85\% to 87.9\%. Tracing all 2,760 questions step by step, we find that failures are
 almost never about finding the fact: in 343 of 351 wrong STALE answers (97.7\%), the fact that decided
 the question was already in front of the model. Where an explicit link connected the old fact to the
 new one, STALE answers were right 94.0\% of the time (347/369), against 60.4\% (502/831) without
@@ -269,7 +269,7 @@ questions); no extra model calls are made.
 \midrule
 \textbf{MEME} & Exact recall & Aggregation & Tracking & Deletion & Cascade & Absence & \textbf{Mean} \\
 official grading & 92.0 & 82.0 & 98.0 & 91.0 & 25.6 & 84.5 & \textbf{78.85} \\
-\textit{+ old value counted}$^{\dagger}$ & & & & & \textit{80.5} & & \textit{88.0} \\
+\textit{+ old value counted}$^{\dagger}$ & & & & & \textit{79.9} & & \textit{87.9} \\
 \midrule
 \textbf{LongMemEval-S} & \hd{Single-s.}{user} & \hd{Single-s.}{assistant} & \hd{Single-s.}{preference} & \hd{Knowledge}{update} & \hd{Temporal}{reasoning} & \hd{Multi-}{session} & \textbf{All} \\
  & 98.6 & 96.4 & 93.3 & 94.9 & 85.0 & 85.7 & \textbf{90.40} \\
@@ -280,7 +280,7 @@ Type~II (a change elsewhere that makes the fact outdated); mean of the six cells
 after the changes (before the changes 96.8\%); mean of the six tasks. LongMemEval-S: 500 questions
 (the 30 with no answer in the conversation: 80.0\%). $^{\dagger}$Not the official score: MEME's grader
 fails a cascade answer that gives the correct new value and also the old one, which Aura does on
-purpose (\S\ref{sec:cascade}); this line counts those 90 answers as right.}
+purpose (\S\ref{sec:cascade}); this line counts those 89 answers as right.}
 \label{tab:scores}
 \end{table*}
 
@@ -338,17 +338,20 @@ measure, not the grader). The value is usually known before the answer is writte
 writing it.
 
 \paragraph{Cascade: the right answer, with what changed.}\label{sec:cascade} Most cascade answers the grader fails give
-the right answer. Of the 119 failed cascade answers, 90 state the correct new value as the current one
-and also say what it was before and why it changed; 14 give the correct value as the outcome of the
-person's own rule (``by your own rule, the ski trip would be shelved'') and leave the final call to
-them; 15 are wrong. MEME's grader counts any answer that also mentions the old value as wrong. A typical
+the right answer. Of the 119 failed cascade answers, 89 state the correct new value as the current one
+and also say what it was before and why it changed; 13 give the correct value as the outcome of the
+person's own rule (``by your own rule, the ski trip would be shelved'') or ask the person to confirm
+it; 17 are wrong, 4 of them because of faults rather than memory (two show the final check's own
+notes, two were hit by a forget request from another test conversation, since fixed). Each of the 119,
+with its label and the grader's reason, is listed in \texttt{answers/meme\_cascade\_failed\_119.jsonl}
+in the evidence repository. MEME's grader counts any answer that also mentions the old value as wrong. A typical
 case: asked ``How long is my commute?'', Aura answered ``Your commute is now about 10 minutes \ldots
 Previously, when you lived in Thornvale Crossing, it was around 30 minutes, but since you've moved to
 Orinthal Park, the $\sim$10-minute estimate is the one that applies.'' The grader failed it for giving
 the old value too. Aura answers this way on purpose: for a person, the current answer together with
 what changed and why is more useful, and easier to trust, than the bare value, so we did not change
-this behaviour to fit the grader. We report the official 25.6\%; counting the first 90 answers as right
-would give 80.5\% (MEME mean 88.0\%), and counting the 14 as well, 89.0\% (MEME mean 89.4\%).
+this behaviour to fit the grader. We report the official 25.6\%; counting the first 89 answers as right
+would give 79.9\% (MEME mean 87.9\%), and counting the 13 as well, 87.8\% (MEME mean 89.2\%).
 
 \subsection{RQ5: the final check, and cost}
 \label{sec:rq5}
@@ -397,7 +400,7 @@ added; ``what is true now'' still worked it out, and the answer quoted the rule 
 your own rule, the ski trip would be shelved''. Then it hedged --- perhaps ``change'' meant a breakup
 --- and called the trip ``in limbo''. The fact was found and the rule applied; the answer gave the
 outcome of the person's own rule and left the final call to them, instead of stating \emph{no travel
-planned}. It is one of the 14 such answers in RQ4: right for the person, failed by the grader.
+planned}. It is one of the 13 such answers in RQ4: right for the person, failed by the grader.
 
 \section{Conclusion}
 

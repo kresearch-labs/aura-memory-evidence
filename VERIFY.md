@@ -38,11 +38,19 @@ MEME's deletion, cascade and absence count only answers that were also right bef
 
 ## Cascade answers the grader fails (abstract, Table 1 line marked †, RQ4)
 
-Of MEME's 119 failed cascade answers (after the change, `task == "Cas"`, `pass` false), 90 state the
-correct new value as current and also give the old one, 14 give the correct value as the outcome of the
-person's own rule, and 15 are wrong. This split comes from reading the 119 answers and the grader's
-reasons (`grader_reasoning` in `answers/meme_answers.jsonl`), not from a script; anyone can re-read
-them. The counts give cascade 80.5% (90 counted as right) and 89.0% (90 + 14), MEME mean 88.0% and 89.4%.
+All 119 failed cascade answers (MEME, after the change, `task == "Cas"`, `pass` false) are in
+`answers/meme_cascade_failed_119.jsonl`, each with the question, the gold answer, Aura's answer, the
+grader's reason and our label with a one-line reason:
+
+| Label | Count | Meaning |
+|---|---|---|
+| A | 89 | states the correct new value as current and also gives the old value or what changed |
+| B | 13 | gives the correct value as the outcome of the person's own rule, or asks the person to confirm it |
+| C | 17 | wrong — 4 of them because of faults: 2 show the final check's own notes, 2 were hit by a forget request from another test conversation |
+
+The labels come from reading each answer, not from a script; the file lets anyone check every one.
+Counting A as right: cascade 131/164 = 79.9%, MEME mean 87.9%. Counting A and B: 144/164 = 87.8%,
+MEME mean 89.2%. The official score stays 25.6% (MEME 78.85%).
 
 ## What the definitions are
 

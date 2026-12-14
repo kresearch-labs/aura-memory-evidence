@@ -19,6 +19,12 @@ Code: https://github.com/kresearch-labs/aura-agent
 | `meme_answers.jsonl` | 1,060 (680 after the changes, 380 before) | 78.85% (mean of six tasks, after the changes) |
 | `longmemeval_s_answers.jsonl` | 500 | 90.40% |
 
+## Cascade answers the grader fails
+
+`meme_cascade_failed_119.jsonl` holds MEME's 119 failed cascade answers, each labelled (A: right value
+plus the old one; B: right value as the outcome of the person's rule or left for them to confirm; C:
+wrong) with a one-line reason. See the paper's RQ4.
+
 ## Fields
 
 **STALE** — `scenario_id` (the dataset's scenario id), `type` (T1 / T2), `dimension`
