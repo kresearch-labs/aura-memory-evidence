@@ -1,10 +1,10 @@
 # Logbook — evidence
 
-Everything behind the numbers in the paper *Logbook: Long-Term Agent Memory Built on the Conversation Itself* (King): every graded answer, every step of every question, the test harness,
+Everything behind the numbers in the paper *Logbook: Long-Term Agent Memory Built on the Conversation Itself* (King, [https://doi.org/10.5281/zenodo.25215222](https://doi.org/10.5281/zenodo.25215222)): every graded answer, every step of every question, the test harness,
 scripts that recompute the numbers, and the paper source.
 
 - Logbook is the memory design of Aura: [kresearch-labs/aura-agent](https://github.com/kresearch-labs/aura-agent)
-- Answers for re-grading: [https://doi.org/10.5281/zenodo.25215222](https://doi.org/10.5281/zenodo.25215222)
+- Answers for re-grading with each benchmark's original grader: [`answers/`](answers/)
 
 ## 💡 Why this repository exists
 
@@ -30,7 +30,7 @@ limits stated in the paper. One run, all questions, no exclusions.
 |---|---|---|
 | `results/s1` … `results/s11` | Results (RQ1) | The 11 parallel shards of the run. `stale.jsonl`, `meme.jsonl`, `lme.jsonl`: one graded row per scenario / episode / question, with the answer, the grader's verdict and reasoning, and the harness's own diagnosis. `run_info.json`: model, grader, seed and memory settings. `REPORT.md`, `DIAGNOSIS.md`: the harness's per-shard summaries. |
 | `results/shards` | — | The id list each shard ran, its completion checks and its log. |
-| `answers/` | Procedure | The same answer files as on Zenodo, for re-grading with each benchmark's original grader. |
+| `answers/` | Procedure | Every final answer with our grader's verdict, for re-grading with each benchmark's original grader; and the 119 failed MEME cascade answers, labelled. |
 | `harness/` | Experimental Setup | The exact harness: `bench.py` (feeding the chats, asking, grading), `run_sample.py` (the shard runner), the three id lists, and the benchmark authors' own grading code in `upstream/` (MIT, see `upstream/NOTICE.md`). |
 | `paper/` | — | LaTeX source of the paper (ACL style) and the built PDF. Compile `main.tex` with pdfLaTeX + BibTeX. |
 
